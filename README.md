@@ -29,6 +29,9 @@ records its exact package versions. Install that file instead of `requirements.t
 to reproduce this environment. Point VS Code's Python interpreter at
 `.venv/Scripts/python.exe` for editing and debugging.
 
+For a guided setup and the included run/debug shortcuts, see the
+[VS Code setup guide](docs/vscode_setup.md).
+
 You can also separate the stages:
 
 ```powershell
@@ -123,7 +126,68 @@ Carry SOS filter state across chunks; reset at each new recording, not each wind
 The timestamp when a prediction becomes available is at least its window end,
 plus computation delay. Never give the model annotation labels as input.
 
-## Your next milestone
+## Fixed baseline and preprocessing experiments
+
+The original causal CSP–LDA pipeline in `configs/baseline.json` is the fixed
+reference for future decoders. On exploratory run 12 it scored 49.3% pooled
+balanced accuracy and 70.7% mean balanced accuracy across the five separately
+trained participant models. The offline cleaner is a separate experimental arm.
+For each new decoder, compare its performance with and without the cleaner
+using the same evaluation split. See the
+[paired evaluation protocol](docs/offline_cleaning.md#paired-evaluation-for-new-decoders).
+
+To reproduce the original offline cleaning experiment:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-offline.txt
+.\.venv\Scripts\python.exe -m eeg_decoder.offline_cleaning
+```
+
+It combines zero-phase filtering, provisional ICA exclusions, AutoReject with
+spherical-spline interpolation, and Ledoit-Wolf CSP covariance. Outputs include
+window retention and fixed-arm comparisons. See the [offline cleaning guide](docs/offline_cleaning.md)
+for the exact steps, ICA review requirements, and why this cannot serve as live
+replay preprocessing. The original causal decoder remains the reference above.
+
+For the separate fixed 150 microvolt peak-to-peak experiment (consensus through
+0.6; repair candidates up to 19/64 channels), use:
+
+```powershell
+.\.venv\Scripts\python.exe -m eeg_decoder.offline_cleaning --config configs/offline_cleaning_150uv.json
+```
+
+Results go to `outputs/offline_cleaning_150uv`. ICA already used a 1 Hz high-pass;
+the new config makes this explicit. See the guide for repair limits and retained
+windows that still contain flagged channels.
+
+The previous training-only CSP search is deferred; its code remains available:
+
+```powershell
+.\.venv\Scripts\python.exe -m eeg_decoder.validation
+```
+
+Run the baseline first to prepare its windows. Validation swaps whole runs 4
+and 8, selects from six CSP settings, then refits on both runs for the fixed
+exploratory run-12 comparison. Results go to `outputs/training_validation/`.
+Participants 6-10 are reserved for a later confirmation protocol; this command
+uses only participants 1-5. See the [validation protocol](docs/validation_protocol.md)
+for selection rules, limits, and the distinction between calibrated and
+uncalibrated evaluation on new participants.
+
+To inspect extreme raw-amplitude flags with surrounding annotations and compare
+the pooled model with one model per participant, run the baseline first, then:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.compare_individual_baselines
+```
+
+The report, 17 selected flag plots (for the current subset), comparison chart,
+and separate model artifacts go to `outputs/individual_comparison/`. The script
+verifies that reprocessed EDF windows match the prepared arrays and that the
+individual models use the same test trials as the pooled model. All models
+retain the existing settings and all windows. This is an exploratory comparison:
+individual training uses fewer examples, and the test recordings have already
+been inspected. It does not isolate pooling from training-set size.
 
 Read `results.md` and identify which errors dominate. Inspect a few original
 windows and annotations using their metadata. Then compare the same fixed

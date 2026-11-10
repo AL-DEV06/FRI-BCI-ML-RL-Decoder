@@ -209,6 +209,14 @@ def score(y, predicted):
     }
 
 
+def build_model(config):
+    return Pipeline([
+        ("csp", CSP(n_components=config["csp_components"], reg=config["csp_regularization"],
+                    log=True, norm_trace=False, rank={"eeg": len(config["channels"]) - 1})),
+        ("lda", LinearDiscriminantAnalysis(solver="lsqr", shrinkage="auto")),
+    ])
+
+
 def train(config):
     validate_config(config)
     output = Path(config["output_dir"])
@@ -224,11 +232,7 @@ def train(config):
     for name, indices in (("train", train_idx), ("test", test_idx)):
         if set(y[indices].tolist()) != {0, 1}:
             raise ValueError(f"{name} partition must contain both classes.")
-    model = Pipeline([
-        ("csp", CSP(n_components=config["csp_components"], reg=config["csp_regularization"],
-                    log=True, norm_trace=False, rank={"eeg": len(config["channels"]) - 1})),
-        ("lda", LinearDiscriminantAnalysis(solver="lsqr", shrinkage="auto")),
-    ])
+    model = build_model(config)
     mne.set_log_level("WARNING")
     model.fit(X[train_idx], y[train_idx])
     predicted = model.predict(X[test_idx])

@@ -1,0 +1,33 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "EEG: Run baseline",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "eeg_decoder",
+      "args": ["run", "--config", "configs/baseline.json"],
+      "cwd": "${workspaceFolder}",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "python": "${workspaceFolder}/.venv/Scripts/python.exe"
+      },
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "EEG: Train prepared data",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "eeg_decoder",
+      "args": ["train", "--config", "configs/baseline.json"],
+      "cwd": "${workspaceFolder}",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "python": "${workspaceFolder}/.venv/Scripts/python.exe"
+      },
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}
