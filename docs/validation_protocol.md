@@ -2,8 +2,9 @@
 
 Status: the CSP setting search is deferred in favor of the fixed
 [offline artifact-cleaning experiment](offline_cleaning.md). This document
-records the earlier procedure and the continuing reservation of participants
-6-10. Cleaner fitting still uses runs 4/8; run 12 remains exploratory.
+records the earlier procedure. Mario subsequently evaluated participants 6-10
+in his frozen-model experiment, recorded in `decoder_comparison_2026-11-01.md`.
+They are now inspected. Cleaner fitting uses runs 4/8; run 12 remains exploratory.
 
 ## Current development experiment
 
@@ -45,11 +46,11 @@ limited evidence about variability between recordings.
 
 ## Reserved confirmation experiment
 
-Participants 6-10 are prospectively reserved in the plan. This implementation
-does not download, inspect, train on, or evaluate their recordings. This is a
-reservation based on the development history in this workspace; verify that
-neither contributor has previously inspected their signals or results before
-calling the later experiment a confirmation.
+Participants 6-10 were prospectively reserved in the historical plan
+(`reserved_confirmation_subjects` in `configs/validation_plan.json`). This
+development runner uses participants 1-5 only. Mario's separate confirmation
+runner has since evaluated 6-10. The historical plan records the original
+reservation. A future confirmation must identify a new uninspected cohort.
 
 Before accessing those recordings, save a dated, reviewed protocol fixing the
 algorithm, settings, channels, preprocessing, exclusions, metrics, success
@@ -67,7 +68,7 @@ Two later questions require different protocols:
   and evaluate a frozen model on reserved people. Their runs 4/8 cannot be used
   for calibration or selection in that experiment.
 
-The confirmation runner and numerical success criterion are intentionally left
-for protocol review before the reserved data are accessed. The present run
-provides development evidence only. Artifact rules should likewise be chosen
-using development training validation before confirmation.
+Mario's `eeg_decoder.validate_decoder` records the completed confirmation
+procedure. The historical development runner here provides development
+evidence. Future artifact rules and success criteria need a frozen protocol
+before accessing a new uninspected cohort.

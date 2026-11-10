@@ -5,7 +5,8 @@ and EEG hardware are not needed for this milestone.
 
 ## 1. Open the project folder
 
-In VS Code, choose **File > Open Folder** and open:
+Clone the repository or check out the shared review branch, then use
+**File > Open Folder** to open that checkout's root. On Angel's current PC it is:
 
 ```text
 C:\Users\Angel Lemus\Documents\ChatGPT\EEG to Pros via ML and RL
@@ -15,21 +16,21 @@ The Explorer should show `eeg_decoder`, `configs`, `tests`, and `README.md` at
 the top level. Do not open only `eeg_decoder` or an individual Python file.
 
 The recommended extensions are **Python**, **Pylance**, and **Python Debugger**,
-all published by Microsoft. They are already installed on Angel's current PC.
+all published by Microsoft. Install the workspace recommendations on a new PC.
 The workspace's extension recommendations help a new checkout find them.
 
 ## 2. Select the project Python
 
 Press **Ctrl+Shift+P**, choose **Python: Select Interpreter**, then select the
 project's `.venv`. If it is not listed, choose **Enter interpreter path** and
-browse to:
+browse to `.venv\Scripts\python.exe` inside your checkout. Angel's current path is:
 
 ```text
 C:\Users\Angel Lemus\Documents\ChatGPT\EEG to Pros via ML and RL\.venv\Scripts\python.exe
 ```
 
-This environment already exists here and uses Python **3.14.3**. Do not recreate
-it or reinstall packages just to follow this guide.
+An existing project environment can be reused. For a fresh checkout, create it
+using the instructions below before selecting the interpreter.
 
 The workspace supplies `.venv` as its default interpreter location, but VS Code
 can remember an earlier selection. Explicitly selecting it once avoids that
@@ -46,8 +47,10 @@ Choose **Terminal > New Terminal**. From the root folder, run:
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Expect the interpreter path above, no broken requirements, all 15 shared
-recordings verified, and 9 passing tests. These are software/data-integrity
+Expect the interpreter path in your checkout, no broken requirements, all 15
+shared recordings verified, and passing tests. Pytest includes the CPU-only
+simulation tests. Optional cleaning and CPU RL test groups skip when their
+dependencies are absent. These are software/data-integrity
 checks, not evidence of useful EEG decoding performance.
 
 The explicit executable path works without activating PowerShell scripts or
@@ -104,6 +107,13 @@ steps above. Dependency installation needs internet access. Do not copy a virtua
 environment between folders or computers; recreate it at the destination.
 `requirements.txt` provides version ranges, whereas `requirements-lock.txt`
 records the versions used in the tested Windows environment.
+
+For the offline cleaning experiment, install `requirements-offline.txt` into
+this environment. For covariance-model comparisons use `requirements-riemannian.txt`.
+The simulator-independent tests work through the root `pytest.ini`. For command
+line replay tools, install `simulation` with
+`python -m pip install -e simulation --no-deps`. Isaac Lab GPU execution uses
+its own Python 3.12 runtime, documented in `simulation/README.md`.
 
 ## Troubleshooting
 

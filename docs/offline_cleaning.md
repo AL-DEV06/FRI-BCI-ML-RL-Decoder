@@ -2,8 +2,9 @@
 
 The CSP setting search is deferred. The active experiment uses four fixed CSP
 components and evaluates predefined preprocessing arms on development subjects
-1-5. Previously inspected run 12 stays exploratory. Participants 6-10 remain
-reserved. Historical validation code and results remain available for provenance.
+1-5. Previously inspected run 12 stays exploratory. Mario's recorded experiment
+also evaluated participants 6-10, so that cohort is now inspected. See
+`decoder_comparison_2026-11-01.md`. Historical validation remains available.
 
 ## Install and run
 
@@ -49,7 +50,8 @@ coverage-adjusted balanced correct fraction was 52.0% versus 48.7%. Six retained
 test windows had unrepaired flags. This is an exploratory combined settings
 comparison, not an isolated test of each change or confirmation of improvement.
 The provisional ICA exclusions changed (S005 component 0, none for S003), so
-component maps require review again. Reserved participants were not accessed.
+component maps require review again. This cleaning run accessed participants
+1-5 only. Participants 6-10 were separately evaluated in Mario's experiment.
 
 ## Cleaning workflow
 
@@ -118,7 +120,7 @@ metadata, learned thresholds, interpolated channels, rejections, and exclusions.
 `cleaning_example.png` shows the largest pre-cleaning amplitude window per
 participant, chosen without looking at class or prediction success. Example
 plots and ICA component maps should be checked alongside retention by class.
-Any future rules should be frozen before accessing the reserved participants.
+Freeze future rules before accessing a newly documented uninspected cohort.
 
 ## Paired evaluation for new decoders
 
@@ -146,7 +148,7 @@ denominator and report rest abstentions separately. This shows whether a
 change in accuracy coincides with a change in which windows received predictions.
 
 Run 12 remains exploratory. Freeze the comparison protocol before evaluating
-the reserved participants. The current cleaner uses zero-phase filtering over
+a newly documented uninspected cohort. The current cleaner uses zero-phase filtering over
 full recordings. A streaming deployment needs its own causal preprocessing
 and evaluation.
 

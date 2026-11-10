@@ -8,3 +8,17 @@ logs/
 simulation/build/
 simulation/dist/
 EEG-Decoder-Project*.zip
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+.DS_Store
+Thumbs.db

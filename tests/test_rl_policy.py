@@ -1,3 +1,9 @@
+import pytest
+
+pytest.importorskip("gymnasium", reason="Install requirements-rl.txt for CPU RL tests")
+pytest.importorskip("pybullet", reason="Install requirements-rl.txt for CPU RL tests")
+pytest.importorskip("stable_baselines3", reason="Install requirements-rl.txt for CPU RL tests")
+
 from rl_policy.env import GraspHoldEnv
 from rl_policy.evaluate import measure, run_episode
 
