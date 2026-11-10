@@ -2,6 +2,10 @@
 
 Public EEG motor-imagery decoding research for simulated robotic-hand control using machine learning and reinforcement learning.
 
+See the [combined project handoff](docs/integration_handoff.md) for the current
+baseline, cleaning experiments and simulation interfaces. The
+[contribution guide](CONTRIBUTING.md) describes the repository layout and checks.
+
 ## Simulation scaffold
 
 The [Isaac Lab project scaffold](simulation/README.md) provides an external
@@ -10,6 +14,14 @@ evaluation interfaces. The external task and short PPO training now run on a
 Brev L4, but the initial pilots did not learn a useful lift policy. See the
 [first GPU run record](simulation/cloud/brev_2026-11-01.md) and
 [Brev/TACC runbook](simulation/cloud/README.md).
+
+## Robot-learning prototype
+
+The CPU-runnable [grasp/hold policy prototype](rl_policy/README.md) trains a PPO
+controller for a small PyBullet gripper. It can evaluate the existing decoder's
+saved predictions one trial at a time. This is an early task and interface
+benchmark. The `simulation/` package supplies the current Isaac Lab scaffold
+and causal EEG replay tools.
 
 ## EEG intent decoder
 
@@ -114,9 +126,8 @@ true classes and columns are predicted classes. `REST -> HAND_IMAGERY` is a
 false activation: it matters when a robot could move during instructed rest.
 This window fraction is not yet false commands per minute in continuous replay.
 
-The spectral plot describes class-average EEG; a visible difference is not proof
-that the model detects intended movement or generalizes. There is no full artifact
-rejection yet. Inspect data quality before scaling to more people.
+The spectral plot describes class-average EEG. Inspect the experimental cleaner
+separately from this fixed baseline when evaluating artifact handling.
 
 ## Interface with your partner
 
@@ -178,8 +189,9 @@ The previous training-only CSP search is deferred; its code remains available:
 Run the baseline first to prepare its windows. Validation swaps whole runs 4
 and 8, selects from six CSP settings, then refits on both runs for the fixed
 exploratory run-12 comparison. Results go to `outputs/training_validation/`.
-Participants 6-10 are reserved for a later confirmation protocol; this command
-uses only participants 1-5. See the [validation protocol](docs/validation_protocol.md)
+Participants 6-10 were already evaluated in Mario's frozen-model experiment and
+are now an inspected cohort. This command uses only participants 1-5.
+See the [validation protocol](docs/validation_protocol.md)
 for selection rules, limits, and the distinction between calibrated and
 uncalibrated evaluation on new participants.
 
@@ -198,18 +210,18 @@ retain the existing settings and all windows. This is an exploratory comparison:
 individual training uses fewer examples, and the test recordings have already
 been inspected. It does not isolate pooling from training-set size.
 
-Run the fixed development/confirmation protocol with the optional covariance
-baseline installed:
+To reproduce Mario's development/confirmation experiment, install the optional
+covariance baseline and choose a new output directory:
 
 ```powershell
 python -m pip install -r requirements-riemannian.txt
 python -m eeg_decoder.validate_decoder --output outputs/decoder_validation_001
 ```
 
-Use a new output directory for each independent run. Model family is selected
-on subjects 1–5 (fit run 4, validate run 8), then frozen before subjects 6–10
-are evaluated on run 12 after individual calibration on runs 4/8. Once inspected,
-that confirmation cohort cannot be reused as fresh evidence after tuning.
+The recorded experiment selected a model family on subjects 1–5 (fit run 4,
+validate run 8), then evaluated subjects 6–10 after individual calibration on
+runs 4/8. Those results have been inspected. Reproduction is a repeat of that
+experiment. A future confirmation needs a new, documented uninspected cohort.
 The current result is recorded in [decoder findings](docs/decoder_comparison_2026-11-01.md).
 
 Compare pooled CSP/LDA with a separately calibrated model for each person using
