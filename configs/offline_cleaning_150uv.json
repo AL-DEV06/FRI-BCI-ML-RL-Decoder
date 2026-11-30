@@ -1,0 +1,18 @@
+{
+  "subjects": [1, 2, 3, 4, 5],
+  "training_runs": [4, 8],
+  "exploratory_run": 12,
+  "output_dir": "outputs/offline_cleaning_150uv",
+  "ica_components": 20,
+  "ica_method": "picard",
+  "ica_max_iter": 1000,
+  "ica_fit_bandpass_hz": [1, 40],
+  "ica_frontal_correlation_threshold": 0.9,
+  "ica_max_exclusions": 2,
+  "autoreject_threshold_uv": 150,
+  "autoreject_max_repair_fraction": 0.3,
+  "autoreject_interpolate": [1, 2, 4, 8, 12, 16, 19],
+  "autoreject_consensus": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6],
+  "autoreject_cv": 3,
+  "random_state": 97
+}

@@ -1,0 +1,87 @@
+{
+  "name": "Ofner primary hierarchical research candidate",
+  "selected_date": "2026-11-18",
+  "status": "exploratory_offline",
+  "selection_scope": "Preferred of the two validation-selected band/gate finalists",
+  "selection_reason": "Prefer holding movement as REST over falsely activating movement during rest",
+  "dataset": "Ofner2017",
+  "subjects": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "parent_band_hz": [
+    8,
+    30
+  ],
+  "child_band_hz": [
+    15,
+    25
+  ],
+  "movement_threshold": 0.65,
+  "processing": "cleaned",
+  "covariance": "oas",
+  "classifier": "riemannian_tangent_space_shrinkage_lda",
+  "fit_runs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "exploratory_score_runs": [
+    9,
+    10
+  ],
+  "pooled_metrics": {
+    "balanced_accuracy": 0.47222222222222227,
+    "rest_false_movement_fraction": 0.18333333333333332,
+    "movement_below_threshold_fraction": 0.4,
+    "child_only_open_close_ba": 0.5583333333333333
+  },
+  "artifacts": [
+    {
+      "scope": "pooled",
+      "path": "outputs/ofner2017_band_gate_search/final/gate_0.65/exploratory_test/cleaned/band_15_25/pooled/model.joblib",
+      "sha256": "e01843ce01a3bf41dba527d5b140476fc07bf50afa983093b9e392bb58257ed7"
+    },
+    {
+      "scope": "subject_001",
+      "path": "outputs/ofner2017_band_gate_search/final/gate_0.65/exploratory_test/cleaned/band_15_25/subject_001/model.joblib",
+      "sha256": "0fd48f00a7bf50c4a05299aa9677d6822a510b7866bb49213a27c5bdfd5490ff"
+    },
+    {
+      "scope": "subject_002",
+      "path": "outputs/ofner2017_band_gate_search/final/gate_0.65/exploratory_test/cleaned/band_15_25/subject_002/model.joblib",
+      "sha256": "c06c444e907b32d742df9cb7653070a23fa45a8904d5d20acb0c6ccc8c6327f7"
+    },
+    {
+      "scope": "subject_003",
+      "path": "outputs/ofner2017_band_gate_search/final/gate_0.65/exploratory_test/cleaned/band_15_25/subject_003/model.joblib",
+      "sha256": "b79c613781a85a49e89337e3dc93bdab18464b4237b4af59db99c46a5505e1a6"
+    },
+    {
+      "scope": "subject_004",
+      "path": "outputs/ofner2017_band_gate_search/final/gate_0.65/exploratory_test/cleaned/band_15_25/subject_004/model.joblib",
+      "sha256": "8beb2d3f64f42c6c8377ddab06f8be533c164e1bed30789d6536c873699446e6"
+    },
+    {
+      "scope": "subject_005",
+      "path": "outputs/ofner2017_band_gate_search/final/gate_0.65/exploratory_test/cleaned/band_15_25/subject_005/model.joblib",
+      "sha256": "13f97b4897b4c72b0b06abdf0606e25772d259fc145713f06a2c4154b7d19eae"
+    }
+  ],
+  "results": "outputs/ofner2017_band_gate_search/comparison.json",
+  "limitations": [
+    "Chosen after inspecting exploratory results; not independent confirmation",
+    "Pooled fitting and scoring include the same participants",
+    "Parent threshold does not gate child OPEN/CLOSE confidence",
+    "Cleaner uses offline non-causal filtering; not a live streaming model",
+    "This registry records the primary candidate; existing experiment and simulator defaults are unchanged"
+  ]
+}

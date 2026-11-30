@@ -1,0 +1,14 @@
+{
+  "role": "primary primer for a new Ofner imagery participant",
+  "dataset_config": "configs/ofner2017.json",
+  "processing": "causal",
+  "alignment": "Riemannian REST covariance mean to identity, per subject and band",
+  "target_rest_run": 1,
+  "parent_band_hz": [8, 30],
+  "parent_window_seconds_after_cue": [1, 3],
+  "movement_threshold": 0.65,
+  "reference_child_band_hz": [15, 25],
+  "reference_child_window_seconds_after_cue": [1, 3],
+  "parent_results": "outputs/ofner2017_calibration",
+  "method": "rest_alignment"
+}

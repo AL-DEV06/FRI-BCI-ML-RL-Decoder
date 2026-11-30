@@ -1,0 +1,7 @@
+-r requirements-lock.txt
+autoreject==0.5.1
+h5io==0.2.5
+h5py==3.16.0
+pymatreader==1.3.2
+python-picard==0.8.2
+xmltodict==1.0.4

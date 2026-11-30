@@ -1,0 +1,14 @@
+{
+  "primer": "configs/ofner_new_participant.json",
+  "reference_predictions": "outputs/ofner2017_child_sweep",
+  "hop_seconds": 0.25,
+  "policies": {
+    "raw": {},
+    "margin_only": {"margin": 0.10},
+    "vote_2_of_3": {"margin": 0.10, "child_enter": 0.60, "votes": [2, 3]},
+    "ema_hysteresis": {"margin": 0.10, "child_enter": 0.60, "child_exit": 0.55, "macro_exit": 0.55, "alpha": 0.55},
+    "ema_vote_2_of_3": {"margin": 0.10, "child_enter": 0.60, "child_exit": 0.55, "macro_exit": 0.55, "alpha": 0.55, "votes": [2, 3]},
+    "ema_vote_3_of_5": {"margin": 0.10, "child_enter": 0.60, "child_exit": 0.55, "macro_exit": 0.55, "alpha": 0.55, "votes": [3, 5]},
+    "ema_vote_lower_enter": {"margin": 0.10, "child_enter": 0.60, "child_exit": 0.55, "macro_enter": 0.60, "macro_exit": 0.50, "alpha": 0.55, "votes": [2, 3]}
+  }
+}

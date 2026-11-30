@@ -1,0 +1,14 @@
+{
+  "development_subjects": [1, 2, 3, 4, 5],
+  "reserved_confirmation_subjects": [6, 7, 8, 9, 10],
+  "validation_runs": [4, 8],
+  "exploratory_run": 12,
+  "candidates": [
+    {"csp_components": 4, "csp_regularization": 0.1},
+    {"csp_components": 2, "csp_regularization": 0.1},
+    {"csp_components": 6, "csp_regularization": 0.1},
+    {"csp_components": 2, "csp_regularization": 0.3},
+    {"csp_components": 4, "csp_regularization": 0.3},
+    {"csp_components": 6, "csp_regularization": 0.3}
+  ]
+}

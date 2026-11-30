@@ -1,0 +1,125 @@
+# Combined EEG and simulation handoff
+
+Updated 2026-11-30. The branch `codex/ofner-decoder-experiments-20261130`
+extends `codex/integrate-eeg-experiments`, which combines Angel's EEG work
+with Mario's `codex/isaaclab-project-scaffold` at `376927c` and
+`codex/rl-grasp-hold-prototype` at `bf089b4`. The original contributor commits
+are retained in the merge history.
+
+## Current Ofner decoder work
+
+The new-participant primer uses causal filtering, a REST-aligned 8–30 Hz
+parent with a 0.65 movement gate, and a 15–25 Hz OPEN/CLOSE child.
+Six labeled REST windows from the target person's first run define their
+alignment references. See `configs/ofner_new_participant.json` and
+`ofner_child_sweep.md` for feature preparation and model export. The older
+`configs/ofner_primary.json` records the cleaned same-participant candidate.
+
+The current experiments cover Ofner people 1–5, independently numbered from
+the PhysioNet sample. Every one of these Ofner participants has now informed
+development. Reported held-person results are exploratory. The detailed
+protocols and results are recorded in these guides.
+
+- `ofner2017.md` describes the three-class imagery data, downloads, units,
+  timing and paired cleaner experiment.
+- `ofner_hierarchy.md` and `ofner_band_search.md` describe the parent/child
+  comparison and training-run selection of child bands and thresholds.
+- `ofner_loso.md` and `ofner_calibration.md` cover held-person evaluation,
+  donor-cleaner transfer, REST alignment and calibration of the parent gate.
+- `ofner_child_sweep.md` compares independent child bands and windows with
+  imagery-only, executed-movement and combined training. Child-only BA was
+  53.0% for the fixed reference and 52.8% for the combined sweep.
+- `ofner_temporal.md` covers continuous causal replay, overlapping windows,
+  child confidence margins, K-of-N confirmation, EMA and hysteresis. In the
+  matched overlap comparison, EMA with 2-of-3 confirmation reduced REST
+  false activation from 17.1% to 13.0% and increased movement holds from
+  65.7% to 80.3%.
+- `ofner_child_pivots.md` covers causal MRCP features and few-shot child
+  calibration. An early MRCP source/local blend using 18 OPEN and 18 CLOSE
+  calibration trials reached 56.4% child-only BA on later runs, versus 50.3%
+  for its paired zero-shot MRCP model. Wrong subtype per true movement fell
+  from 19.2% to 13.9%. This passed the recorded follow-up screen.
+
+The training and evaluation entry points are the matching modules under
+`eeg_decoder/`. The Ofner GDF recordings, model artifacts, replay traces and
+generated outputs are local assets. A collaborator can download the imagery
+subset with `python -m eeg_decoder.ofner_download` and the execution pilot
+with `python -m eeg_decoder.ofner_execution_subset`. The project uses the
+publisher checksums and records local hashes. The documented output folders
+and artifact paths are created by running each experiment in order.
+
+The current decoder check on 2026-11-30 passed 66 tests and 8 subtests.
+The optional CPU RL group was skipped because its dependencies were absent.
+`pip check` passed and all 15 shared PhysioNet EDF checksums matched.
+
+## Baseline and cleaner
+
+The fixed reference is `configs/baseline.json`, with nine central channels,
+causal 8-30 Hz filtering, four CSP features and shrinkage LDA. Fit runs 4/8 and
+evaluate the already inspected run 12. Subjects 1-5 scored 49.3% pooled BA and
+70.7% mean BA across individual decoders.
+
+The separate experimental cleaner uses 64 channels, 1-40 Hz filtering for ICA
+fitting, provisional frontal-proxy ICA exclusions, then 8-30 Hz filtering and
+AutoReject repair/rejection before selecting the nine decoder channels.
+`configs/offline_cleaning_150uv.json` fixes both screening thresholds at 150
+microvolts peak-to-peak, expands consensus to 0.6 and permits repair candidates
+up to 19 of 64 channels. Ledoit-Wolf is used for CSP covariance.
+
+That experiment retained 149/150 test windows. Pooled accepted BA was 52.3%
+and mean individual accepted BA was 70.0%. Counting rejected windows as
+unsuccessful gives 52.0% pooled and 69.3% mean individual. Six retained windows
+still had unrepaired flags. See `offline_cleaning.md` for interpretation and
+paired evaluation of future decoders.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-offline.txt
+.\.venv\Scripts\python.exe -m eeg_decoder run --config configs/baseline.json
+.\.venv\Scripts\python.exe -m scripts.compare_individual_baselines
+.\.venv\Scripts\python.exe -m eeg_decoder.offline_cleaning --config configs/offline_cleaning_150uv.json
+```
+
+Generated output folders contain predictions, models, figures and rejection
+audits. They stay local and are reproduced with the commands above. The deferred
+CSP validation search is retained as historical experiment code.
+
+## Mario's interfaces
+
+- `eeg_decoder.compare_subjects` exports pooled and per-person decoder artifacts
+  compatible with the causal replay adapter. See `decoder_comparison_2026-11-01.md`.
+- `simulation/src/fri_bci_sim/streaming.py` replays recorded EEG with causal
+  filter state and produces timestamped estimates. Ground-truth annotations
+  are reserved for evaluation.
+- `eeg_decoder.evaluate_replay` evaluates saved command traces against EEGBCI
+  annotations. See `bounded_replay_evaluation.md` and `simulation/README.md`.
+- `simulation/` contains the Isaac Lab Franka/cube scaffold and GPU run records.
+  `rl_policy/` contains the earlier CPU PyBullet proxy.
+
+Use the causal baseline or `compare_subjects` export for the current replay
+adapter. Offline cleaner outputs use future samples and a separate artifact
+format. Connecting a cleaned decoder to streaming requires a distinct causal
+implementation and compatible export. Physical EEG-command-to-policy execution
+and measured outcomes remain the integration task described in Mario's handoffs.
+
+## Cohort chronology
+
+Subjects 1-5/run12 are repeatedly inspected development evidence. Mario also
+evaluated subjects 6-10 after freezing model-family selection, reporting 59.3%
+individual and 57.3% pooled CSP BA after subject-specific calibration. That
+cohort is now inspected. Historical configs referring to it as reserved record
+the earlier plan. Freeze a new cohort and protocol before future confirmation.
+
+## Working together
+
+Use feature branches and pull requests. `CONTRIBUTING.md` documents setup,
+optional dependencies and checks. `AGENTS.md` records shared repository rules.
+Mario's original handoffs remain as chronological records. Consult this file
+for the combined baseline and cleaning decisions.
+
+## Integration verification
+
+The combined local check passed 45 tests and 8 subtests. The optional CPU RL
+test module skipped because its environment dependencies are absent. The
+15 tracked EDF checksums matched the manifest, and `pip check` found no broken
+requirements in the decoder environment. GPU execution and optional CPU RL
+training require their separate runtimes.
