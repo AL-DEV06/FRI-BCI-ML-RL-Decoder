@@ -1,4 +1,4 @@
-"""Causal full-recording replay for the existing nine-channel CSP/LDA artifact.
+"""Causal full-recording replay for compatible nine-channel decoder artifacts.
 
 Annotations are never read. SOS state persists across chunks, and estimates
 become available only after the whole incoming chunk containing their window.
@@ -79,6 +79,10 @@ def decode_recording(artifact_path: Path, edf_path: Path, output: Path,
     if output.exists() or output.with_suffix(".manifest.json").exists():
         raise FileExistsError("Choose new output paths to preserve earlier runs")
     artifact = joblib.load(artifact_path)
+    if not isinstance(artifact, dict):
+        raise ValueError("Replay requires a causal artifact with its preprocessing configuration")
+    if artifact.get("preprocessing", "causal") != "causal":
+        raise ValueError("Replay requires causal preprocessing")
     if artifact["class_names"] != ["REST", "HAND_IMAGERY"]:
         raise ValueError("Unsupported artifact class meanings")
     config = artifact["config"]
@@ -108,7 +112,7 @@ def decode_recording(artifact_path: Path, edf_path: Path, output: Path,
         raw.close()
     manifest = {"recording": str(edf_path.resolve()), "recording_sha256": file_hash(edf_path),
                 "artifact_sha256": file_hash(artifact_path), "source": source, "config": config,
-                "calibration_subject": calibration_subject,
+                "calibration_subject": calibration_subject, "model_family": artifact.get("model_family", "csp"),
                 "events": count, "chunk_samples": chunk_samples, "hop_s": hop_s,
                 "injected_decode_delay_s": decode_delay_s, "real_time": False,
                 "annotations_used_by_decoder": False,

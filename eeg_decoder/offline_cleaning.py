@@ -283,17 +283,17 @@ def clean_subject(subject, base, settings, folder):
     return dict(records=records, clean_records=selected_records, clean=X, controls=control_arrays)
 
 
-def evaluate(X, records, reg, folder):
+def evaluate(X, records, estimator, folder, *, replay_metadata=None):
     train_ids = np.array([i for i, r in enumerate(records) if r["run"] in (4, 8)])
     test_ids = np.array([i for i, r in enumerate(records) if r["run"] == 12])
     y = np.array([r["label_id"] for r in records])
     if any(set(y[ids]) != {0, 1} for ids in (train_ids, test_ids)):
         raise ValueError("Both classes must survive in train and test.")
-    estimator = model(reg, X.shape[1])
     estimator.fit(X[train_ids], y[train_ids])
     predicted = estimator.predict(X[test_ids])
     folder.mkdir(parents=True, exist_ok=True)
-    joblib.dump(estimator, folder / "model.joblib")
+    artifact = estimator if replay_metadata is None else {**replay_metadata, "model": estimator}
+    joblib.dump(artifact, folder / "model.joblib")
     report = {"scores": score(y[test_ids], predicted),
               "training_trial_ids": [records[i]["trial_id"] for i in train_ids],
               "test_trial_ids": [records[i]["trial_id"] for i in test_ids],
@@ -361,7 +361,7 @@ def main():
                                      ("zero_phase_lw", "zero_phase", "ledoit_wolf"), ("clean_lw", None, "ledoit_wolf")]:
                 used_records = cleaned_records if source is None else records
                 X = np.concatenate([all_data[s]["clean"] if source is None else all_data[s]["controls"][source] for s in subjects])
-                report = evaluate(X, used_records, reg, output / scope / arm)
+                report = evaluate(X, used_records, model(reg, X.shape[1]), output / scope / arm)
                 predictions = report["predictions"]
                 shared = [p for p in predictions if p["trial_id"] in allowed]
                 shared_scores = score(np.array([p["label_id"] for p in shared]), np.array([p["prediction"] for p in shared]))

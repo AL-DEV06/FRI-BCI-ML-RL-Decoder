@@ -19,6 +19,17 @@ from sklearn.pipeline import Pipeline
 from .baseline import CLASS_NAMES, load_config, score, split_indices, write_json
 
 
+def build_riemannian_model():
+    from pyriemann.estimation import Covariances
+    from pyriemann.tangentspace import TangentSpace
+
+    return Pipeline([
+        ('covariance', Covariances(estimator='oas')),
+        ('tangent', TangentSpace(metric='riemann', tsupdate=False)),
+        ('lda', LinearDiscriminantAnalysis(solver='lsqr', shrinkage='auto')),
+    ])
+
+
 def compare(config, destination, family='csp'):
     if config['test_subjects']:
         raise ValueError('Individual calibration requires same-subject held-out runs.')
@@ -42,14 +53,7 @@ def compare(config, destination, family='csp'):
         if set(y[indices]) != {0, 1}:
             raise ValueError('Every training partition must contain both classes.')
         if family == 'riemannian':
-            from pyriemann.estimation import Covariances
-            from pyriemann.tangentspace import TangentSpace
-            model = Pipeline([
-                ('covariance', Covariances(estimator='oas')),
-                ('tangent', TangentSpace(metric='riemann', tsupdate=False)),
-                ('lda', LinearDiscriminantAnalysis(solver='lsqr', shrinkage='auto')),
-            ])
-            return model.fit(X[indices], y[indices])
+            return build_riemannian_model().fit(X[indices], y[indices])
         if family != 'csp':
             raise ValueError('Unknown model family')
         model = Pipeline([
