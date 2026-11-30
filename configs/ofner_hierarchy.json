@@ -1,0 +1,14 @@
+{
+  "ofner_config": "configs/ofner2017.json",
+  "prepared_source": "outputs/ofner2017_initial",
+  "parent_band_hz": [8, 30],
+  "child_control_band_hz": [8, 30],
+  "child_test_band_hz": [20, 30],
+  "movement_threshold": 0.7,
+  "parent_priors": [0.5, 0.5],
+  "validation_fit_runs": [1, 2, 3, 4, 5, 6],
+  "validation_score_runs": [7, 8],
+  "final_fit_runs": [1, 2, 3, 4, 5, 6, 7, 8],
+  "final_score_runs": [9, 10],
+  "processing_arms": ["causal", "cleaned"]
+}
