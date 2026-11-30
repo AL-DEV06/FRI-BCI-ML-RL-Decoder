@@ -1,0 +1,12 @@
+{
+  "primer": "configs/ofner_new_participant.json",
+  "reference_predictions": "outputs/ofner2017_child_sweep",
+  "mrcp_band_hz": [0.3, 3],
+  "mrcp_bins": 20,
+  "mrcp_early_window_seconds_after_cue": [0, 2],
+  "few_shot_calibration_runs": [[2, 3], [2, 3, 4]],
+  "few_shot_test_runs": [5, 6, 7, 8, 9, 10],
+  "few_shot_local_weight": 0.5,
+  "minimum_child_ba_gain": 0.05,
+  "limb_control": {"config": "configs/baseline.json", "target_rest_run": 4, "min_child_ba": 0.60}
+}

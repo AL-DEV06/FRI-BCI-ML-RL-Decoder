@@ -1,9 +1,56 @@
 # Combined EEG and simulation handoff
 
-Updated 2026-11-10. The review branch `codex/integrate-eeg-experiments` combines
-Angel's EEG work with Mario's `codex/isaaclab-project-scaffold` at `376927c` and
+Updated 2026-11-30. The branch `codex/ofner-decoder-experiments-20261130`
+extends `codex/integrate-eeg-experiments`, which combines Angel's EEG work
+with Mario's `codex/isaaclab-project-scaffold` at `376927c` and
 `codex/rl-grasp-hold-prototype` at `bf089b4`. The original contributor commits
 are retained in the merge history.
+
+## Current Ofner decoder work
+
+The new-participant primer uses causal filtering, a REST-aligned 8–30 Hz
+parent with a 0.65 movement gate, and a 15–25 Hz OPEN/CLOSE child.
+Six labeled REST windows from the target person's first run define their
+alignment references. See `configs/ofner_new_participant.json` and
+`ofner_child_sweep.md` for feature preparation and model export. The older
+`configs/ofner_primary.json` records the cleaned same-participant candidate.
+
+The current experiments cover Ofner people 1–5, independently numbered from
+the PhysioNet sample. Every one of these Ofner participants has now informed
+development. Reported held-person results are exploratory. The detailed
+protocols and results are recorded in these guides.
+
+- `ofner2017.md` describes the three-class imagery data, downloads, units,
+  timing and paired cleaner experiment.
+- `ofner_hierarchy.md` and `ofner_band_search.md` describe the parent/child
+  comparison and training-run selection of child bands and thresholds.
+- `ofner_loso.md` and `ofner_calibration.md` cover held-person evaluation,
+  donor-cleaner transfer, REST alignment and calibration of the parent gate.
+- `ofner_child_sweep.md` compares independent child bands and windows with
+  imagery-only, executed-movement and combined training. Child-only BA was
+  53.0% for the fixed reference and 52.8% for the combined sweep.
+- `ofner_temporal.md` covers continuous causal replay, overlapping windows,
+  child confidence margins, K-of-N confirmation, EMA and hysteresis. In the
+  matched overlap comparison, EMA with 2-of-3 confirmation reduced REST
+  false activation from 17.1% to 13.0% and increased movement holds from
+  65.7% to 80.3%.
+- `ofner_child_pivots.md` covers causal MRCP features and few-shot child
+  calibration. An early MRCP source/local blend using 18 OPEN and 18 CLOSE
+  calibration trials reached 56.4% child-only BA on later runs, versus 50.3%
+  for its paired zero-shot MRCP model. Wrong subtype per true movement fell
+  from 19.2% to 13.9%. This passed the recorded follow-up screen.
+
+The training and evaluation entry points are the matching modules under
+`eeg_decoder/`. The Ofner GDF recordings, model artifacts, replay traces and
+generated outputs are local assets. A collaborator can download the imagery
+subset with `python -m eeg_decoder.ofner_download` and the execution pilot
+with `python -m eeg_decoder.ofner_execution_subset`. The project uses the
+publisher checksums and records local hashes. The documented output folders
+and artifact paths are created by running each experiment in order.
+
+The current decoder check on 2026-11-30 passed 66 tests and 8 subtests.
+The optional CPU RL group was skipped because its dependencies were absent.
+`pip check` passed and all 15 shared PhysioNet EDF checksums matched.
 
 ## Baseline and cleaner
 

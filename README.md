@@ -224,6 +224,51 @@ runs 4/8. Those results have been inspected. Reproduction is a repeat of that
 experiment. A future confirmation needs a new, documented uninspected cohort.
 The current result is recorded in [decoder findings](docs/decoder_comparison_2026-11-01.md).
 
+The [tangent-space experiment](docs/riemannian_experiment.md) compares the fixed
+CSP–LDA reference with tangent-space LDA using causal preprocessing and the
+150 µV offline cleaner. It also documents a local causal replay smoke test.
+
+The separate [Ofner2017 experiment](docs/ofner2017.md) extends these model
+families to three imagery classes, REST, HAND_OPEN and HAND_CLOSE, using a
+fixed run split and an optional adapted cleaner comparison.
+
+The [Ofner hierarchy experiment](docs/ofner_hierarchy.md) uses an 8–30 Hz
+REST/MOVEMENT parent and a confidence-gated 20–30 Hz OPEN/CLOSE child, compared
+with an 8–30 Hz child on the same parent decisions.
+
+The [band and gate search](docs/ofner_band_search.md) selects two combinations
+from five child bands and five movement thresholds using training-run
+validation, then compares those finalists with and without the frozen cleaner.
+
+The primary Ofner candidate for the original same-participant comparison is recorded in
+[`configs/ofner_primary.json`](configs/ofner_primary.json): cleaned 8–30 Hz
+REST/MOVEMENT parent, 0.65 movement gate, and 15–25 Hz OPEN/CLOSE child.
+This choice prefers fewer false activations during rest among the two
+finalists. The registry pins the existing pooled and individual artifacts;
+it does not change experiment commands or connect the model to live replay.
+
+The [Ofner leave-one-subject-out experiment](docs/ofner_loso.md) evaluates this
+hierarchy across participants with causal preprocessing and a cleaner transferred
+from the training group. Each fold scores a different held-out participant.
+
+The [Ofner calibration comparison](docs/ofner_calibration.md) uses a single
+calibration run from each held-out person to compare rest alignment, a tangent
+LDA intercept shift, and a subject-specific movement threshold.
+
+For a **new participant**, the [primary primer](configs/ofner_new_participant.json)
+uses causal filtering and Riemannian rest alignment. Six labeled REST windows
+from the first run define separate covariance references for the parent and
+child. The [child feature experiment](docs/ofner_child_sweep.md) keeps this
+parent fixed and tests independent movement features and executed-movement training.
+
+The [Ofner temporal replay](docs/ofner_temporal.md) compares the fixed raw gate
+with confidence margins, K-of-N confirmation, and EMA with hysteresis on
+overlapping windows from continuous recordings.
+
+The [Ofner child architecture comparisons](docs/ofner_child_pivots.md) test
+causal MRCP features and few-shot OPEN/CLOSE adaptation with that same
+macro decoder, plus a separate left/right fist imagery control.
+
 Compare pooled CSP/LDA with a separately calibrated model for each person using
 the same held-out run and unchanged preprocessing:
 
