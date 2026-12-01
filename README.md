@@ -6,7 +6,16 @@ See the [combined project handoff](docs/integration_handoff.md) for the current
 baseline, cleaning experiments and simulation interfaces. The
 [contribution guide](CONTRIBUTING.md) describes the repository layout and checks.
 
-## Simulation scaffold
+## RUKA-v2 hand in MuJoCo
+
+The primary simulation development now uses the official RUKA-v2 hand
+assets converted to MuJoCo. The [hand setup and training guide](mujoco_hand/README.md)
+covers the isolated environment, model download, OPEN/CLOSE/HOLD task,
+PPO training and replay of the calibrated Ofner decoder predictions.
+The first milestone is finger-pose control with an anchored base,
+independent joint servos and disabled self-collision.
+
+## Earlier Isaac Lab simulation
 
 The [Isaac Lab project scaffold](simulation/README.md) provides an external
 Franka lift task, training/playback launch plans, EEG command contracts and
