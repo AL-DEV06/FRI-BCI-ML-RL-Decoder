@@ -1,5 +1,9 @@
 # RL policy and proxy gripper
 
+Active RUKA-v2 hand development now uses
+[`mujoco_hand/`](../mujoco_hand/README.md). This directory records the
+earlier PyBullet prototype and its evaluations.
+
 This directory is Mario's first measurable robot-learning milestone. A PyBullet
 proxy gripper receives `REST` or `HAND_IMAGERY`. The mapping is **REST → hold**
 and **HAND_IMAGERY → attempt a cube grasp and lift**. The latter is an experiment

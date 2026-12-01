@@ -1,10 +1,29 @@
 # Combined EEG and simulation handoff
 
-Updated 2026-11-30. The branch `codex/ofner-decoder-experiments-20261130`
+Updated 2026-12-01. RUKA-v2 MuJoCo development is on
+`codex/mujoco-ruka-v2`. The branch `codex/ofner-decoder-experiments-20261130`
 extends `codex/integrate-eeg-experiments`, which combines Angel's EEG work
 with Mario's `codex/isaaclab-project-scaffold` at `376927c` and
 `codex/rl-grasp-hold-prototype` at `bf089b4`. The original contributor commits
 are retained in the merge history.
+
+## Current hand simulation
+
+The primary simulation path is now `mujoco_hand/`. It converts the pinned
+official RUKA-v2 URDF and meshes to a 21-joint MuJoCo model and trains an
+18-action finger pose controller for OPEN/CLOSE/HOLD. The first task uses
+an anchored base, independent position servos and disabled self-collision.
+Wrist/base actuator targets stay neutral. The setup and training commands
+are in `mujoco_hand/README.md`.
+
+The adapter consumes the saved early MRCP few-shot decoder's emitted
+`output` field. Each test trial becomes a separate simulation episode,
+and its ground-truth label is reserved for evaluation. The 100,096-step
+PPO pilot reached 40% OPEN and 40% CLOSE pose success on ten clean-command
+episodes per class, and 100% HOLD success. A scripted pose reference
+passed all three commands in its initial smoke check. These are initial
+pose-control results. Object interaction and tendon transmission require
+further implementation.
 
 ## Current Ofner decoder work
 
