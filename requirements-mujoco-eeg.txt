@@ -1,0 +1,4 @@
+# Optional companion EEG window. Export Ofner bundles using the EEG .venv.
+-r requirements-mujoco.txt
+matplotlib>=3.10,<4
+scipy>=1.15,<2

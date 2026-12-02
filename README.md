@@ -6,7 +6,32 @@ See the [combined project handoff](docs/integration_handoff.md) for the current
 baseline, cleaning experiments and simulation interfaces. The
 [contribution guide](CONTRIBUTING.md) describes the repository layout and checks.
 
-## Simulation scaffold
+## RUKA-v2 hand in MuJoCo
+
+The primary simulation development now uses the official RUKA-v2 hand
+assets converted to MuJoCo. The [hand setup and training guide](mujoco_hand/README.md)
+covers the isolated environment, model download, OPEN/CLOSE/HOLD task,
+PPO training and replay of the calibrated Ofner decoder predictions.
+The first milestone is finger-pose control with an anchored base,
+independent joint servos and disabled self-collision.
+
+The active control vocabulary is REST/HOLD, OPEN and CLOSE. Forearm rotation
+is deferred because the current simulation has no forearm rotation degree
+of freedom.
+
+The finalized hand-grasp research reference is **`hand_grasp_reference9_car_v1`**:
+the `reference9_car` causal 8–30 Hz REST-aligned parent at 0.65 and an equal
+source/local 0.3–3 Hz early MRCP child blend, calibrated with 18 trials/class.
+See the [frozen module contract](docs/frozen_hand_grasp.md) and
+[versioned registry](configs/hand_grasp_reference9_car_v1.json). Further decoder
+changes belong to separate experiments; the v1 configuration and evidence stay fixed.
+
+The optional [parallel EEG monitor](docs/eeg_hand_monitor.md) shows original
+Ofner waveforms and frequency power beside the hand, with synchronized saved
+decoder decisions. It also supports reproducible randomized signals derived
+from early Ofner runs, with explicitly labeled optional demo commands.
+
+## Earlier Isaac Lab simulation
 
 The [Isaac Lab project scaffold](simulation/README.md) provides an external
 Franka lift task, training/playback launch plans, EEG command contracts and
@@ -268,6 +293,11 @@ overlapping windows from continuous recordings.
 The [Ofner child architecture comparisons](docs/ofner_child_pivots.md) test
 causal MRCP features and few-shot OPEN/CLOSE adaptation with that same
 macro decoder, plus a separate left/right fist imagery control.
+
+The [sensorimotor montage comparison](docs/ofner_montage.md) keeps the causal
+early MRCP blend and 0.65 gate settings fixed while comparing 9-, 8-, 15- and
+22-channel montages, selected-channel CAR versus native reference, and the
+conditional 15-channel parent / 22-channel child. Simulation stays disconnected.
 
 Compare pooled CSP/LDA with a separately calibrated model for each person using
 the same held-out run and unchanged preprocessing:
