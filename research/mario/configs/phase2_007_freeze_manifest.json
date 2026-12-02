@@ -1,0 +1,140 @@
+{
+  "schema_version": "phase2-007-confirmation-freeze-manifest-v1",
+  "created_utc": "2026-12-01T00:43:29Z",
+  "chronology_statement": "Generated during Task 007 after locking development results and BEFORE downloading, converting, or opening any reserved participant EEG signals.",
+  "reserved_signals_opened_during_freeze": false,
+  "protocol_path": "configs/phase2_007_confirmation_protocol.json",
+  "protocol_sha256": "5efdf39b9b2563634c6ad03cae04eaf8a7145f490bd6c2247e044c3389efbe1e",
+  "protocol_norm_lf_sha256": "5efdf39b9b2563634c6ad03cae04eaf8a7145f490bd6c2247e044c3389efbe1e",
+  "selection_verification": {
+    "selected_recipe_id": "A_small_20k",
+    "selected_dev_mean_auc_full_precision": 0.736394255095939,
+    "primary_comparator_method_key": "scratch_wide_32_64",
+    "primary_comparator_dev_mean_auc": 0.7039134161261246,
+    "secondary_comparators": [
+      "scratch_small_8_16",
+      "classical_riemannian_lda"
+    ]
+  },
+  "source_checkpoints": {
+    "0": {
+      "seed": 0,
+      "job_id": "v2_scale_100pct_seed0_w2.0s",
+      "path": "C:\\Users\\mario\\.gemini\\antigravity\\scratch\\FRI-BCI-ML-RL-Decoder-Personal\\results\\phase2_capacity_budget_006B_v2_2026-11-30\\A_small_20k\\checkpoints\\v2_scale_100pct_seed0_w2.0s\\ckpt_final.pt",
+      "sha256": "33964792f98363e11daf32e994682e2a773c04a7b0f6c135f1fc5243cdd868bc",
+      "step": 20000,
+      "classifier_weight_shape": [
+        2,
+        96
+      ]
+    },
+    "1": {
+      "seed": 1,
+      "job_id": "v2_scale_100pct_seed1_w2.0s",
+      "path": "C:\\Users\\mario\\.gemini\\antigravity\\scratch\\FRI-BCI-ML-RL-Decoder-Personal\\results\\phase2_capacity_budget_006B_v2_2026-11-30\\A_small_20k\\checkpoints\\v2_scale_100pct_seed1_w2.0s\\ckpt_final.pt",
+      "sha256": "364aa221aba3b9a5621bf865b4e5c3393aab445c103532942d3f2031a3c756f1",
+      "step": 20000,
+      "classifier_weight_shape": [
+        2,
+        96
+      ]
+    },
+    "2": {
+      "seed": 2,
+      "job_id": "v2_scale_100pct_seed2_w2.0s",
+      "path": "C:\\Users\\mario\\.gemini\\antigravity\\scratch\\FRI-BCI-ML-RL-Decoder-Personal\\results\\phase2_capacity_budget_006B_v2_2026-11-30\\A_small_20k\\checkpoints\\v2_scale_100pct_seed2_w2.0s\\ckpt_final.pt",
+      "sha256": "b30c8265ca11c896cc5fd23c543e5709bd5c82c4812a0641882f13852f363e5b",
+      "step": 20000,
+      "classifier_weight_shape": [
+        2,
+        96
+      ]
+    }
+  },
+  "dependency_hashes": {
+    "configs/phase2_stieger_split.json": {
+      "sha256": "8b4012a361e847e574bc8912a36620d167daf292092b67a196055cfd7fb9eead",
+      "norm_lf_sha256": "8b4012a361e847e574bc8912a36620d167daf292092b67a196055cfd7fb9eead"
+    },
+    "configs/phase2_training_v2.json": {
+      "sha256": "a649bf14df57230d5db602f008f6b2c064d784f75c951d2de34ed6a8f9a5f94b",
+      "norm_lf_sha256": "a649bf14df57230d5db602f008f6b2c064d784f75c951d2de34ed6a8f9a5f94b"
+    },
+    "configs/phase2_006b_recipes/C_wide_20k.json": {
+      "sha256": "495df012d0eee9506d112075ea73f69c55e53e6fd9160061495742e09400f731",
+      "norm_lf_sha256": "495df012d0eee9506d112075ea73f69c55e53e6fd9160061495742e09400f731"
+    },
+    "results/phase2_stieger_audit_2026-11-19/stieger_figshare_manifest.json": {
+      "sha256": "21e93caf4a70046fc2b6a48505729bf9be0f6c1d0a02d9be75b869da60ba14b6",
+      "norm_lf_sha256": "c4b64225fc98ebbf9cecd4b76f4bf19a1b0a72818d90efcf8e9b09ce667e8dd7"
+    },
+    "eeg_decoder/stieger.py": {
+      "sha256": "874c7f90d119badf9a35e44421ca0b69112578e574381652d65705d6a334fce9",
+      "norm_lf_sha256": "874c7f90d119badf9a35e44421ca0b69112578e574381652d65705d6a334fce9"
+    },
+    "eeg_decoder/alignment.py": {
+      "sha256": "043dedee70d0f62da3410938a2a837585678e8fe1134179d290613077bee5c1b",
+      "norm_lf_sha256": "043dedee70d0f62da3410938a2a837585678e8fe1134179d290613077bee5c1b"
+    },
+    "eeg_decoder/neural.py": {
+      "sha256": "6d495b1673317a3a1bdad3c2795ac5d1257e98fd3f7b440a58aa6ff07abb406a",
+      "norm_lf_sha256": "6d495b1673317a3a1bdad3c2795ac5d1257e98fd3f7b440a58aa6ff07abb406a"
+    },
+    "eeg_decoder/phase2_train.py": {
+      "sha256": "3e2864eca2dcc8b53fba185b12fa9d53174f21d7ecdd47701d6191ea485268ac",
+      "norm_lf_sha256": "3e2864eca2dcc8b53fba185b12fa9d53174f21d7ecdd47701d6191ea485268ac"
+    },
+    "eeg_decoder/phase2_eval_records.py": {
+      "sha256": "84143e10d7aef845af2df93bea4c962b19cda805d329d780b690526bebbe986c",
+      "norm_lf_sha256": "84143e10d7aef845af2df93bea4c962b19cda805d329d780b690526bebbe986c"
+    },
+    "eeg_decoder/phase2_confirm.py": {
+      "sha256": "b36599e928258df7142aa9f270fc2c9ec063dd95ff2aa7f1f0ddfd57241ce58a",
+      "norm_lf_sha256": "b36599e928258df7142aa9f270fc2c9ec063dd95ff2aa7f1f0ddfd57241ce58a"
+    },
+    "scripts/run_008_reserved_confirmation.py": {
+      "sha256": "fefc30788e8193876e6843ade57c72ea654ce8ef3a14a1c98405b5b5c760197a",
+      "norm_lf_sha256": "fefc30788e8193876e6843ade57c72ea654ce8ef3a14a1c98405b5b5c760197a"
+    }
+  },
+  "reserved_inventory_metadata_only": {
+    "reserved_subjects": [
+      5,
+      6,
+      15,
+      18,
+      20,
+      27,
+      28,
+      34,
+      50,
+      54
+    ],
+    "expected_sessions_total": 98,
+    "present_cached_reserved_shards": 0,
+    "missing_reserved_sessions_to_stream": 98,
+    "missing_raw_mat_bytes_total": 61758779948,
+    "missing_raw_mat_gib_total": 57.517,
+    "max_single_mat_bytes": 838832807,
+    "max_single_mat_gib": 0.781,
+    "estimated_final_98_shards_gib": 1.415,
+    "available_disk_free_bytes": 18210627584,
+    "available_disk_free_gib": 16.96,
+    "disk_headroom_sufficient": true
+  },
+  "runtime_environment": {
+    "python": "3.14.3",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch": "2.10.0+cu128",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "allow_tf32_matmul": false,
+    "allow_tf32_cudnn": true,
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.9.1",
+    "pyriemann": "0.12"
+  },
+  "exact_task008_execution_command": ".\\.venv\\Scripts\\python.exe scripts/run_008_reserved_confirmation.py --confirm-unblind --freeze-manifest configs/phase2_007_freeze_manifest.json --nvme-root \"C:\\Users\\mario\\.gemini\\antigravity\\scratch\\fri_006b_nvme\\FRI_BCI\" --device cuda",
+  "freeze_manifest_body_sha256": "87a6273ada88eb13cb0cc454e0b9fedce9107020710824daea3b79b6e44158b1"
+}

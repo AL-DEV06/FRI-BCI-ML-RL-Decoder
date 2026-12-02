@@ -1,0 +1,147 @@
+{
+  "schema_version": "phase2-006b-recipe-manifest-v2",
+  "scale": "scale_100pct",
+  "n_source_subjects": 44,
+  "n_dev_subjects": 8,
+  "n_reserved_test_subjects_excluded": 10,
+  "total_source_jobs": 12,
+  "total_updates_nominal": 720000,
+  "total_presentations_nominal": 184320000,
+  "recipes": [
+    {
+      "recipe_id": "A_small_20k",
+      "purpose": "Frozen anchor completing 4/13/44-person curve",
+      "config_path": "configs/phase2_training_v2.json",
+      "config_file_sha256": "a649bf14df57230d5db602f008f6b2c064d784f75c951d2de34ed6a8f9a5f94b",
+      "config_canonical_sha256": "2256f68ce529affc8553dd79979b4928860793428a5c25b3fe4f2702999818db",
+      "parent_config_path": "configs/phase2_training_v2.json",
+      "parent_config_file_sha256": "a649bf14df57230d5db602f008f6b2c064d784f75c951d2de34ed6a8f9a5f94b",
+      "parent_config_canonical_sha256": "2256f68ce529affc8553dd79979b4928860793428a5c25b3fe4f2702999818db",
+      "f1": 8,
+      "depth": 2,
+      "f2": 16,
+      "matched_update_budget": 20000,
+      "effective_batch_size": 256,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "exact_differences_from_parent": {}
+    },
+    {
+      "recipe_id": "B_small_100k",
+      "purpose": "Longer optimization budget at anchor width",
+      "config_path": "configs/phase2_006b_recipes/B_small_100k.json",
+      "config_file_sha256": "a8d222ba66f95c13757a3886d300cb4d84dd9a5f2a1f695f45d2a49708587f71",
+      "config_canonical_sha256": "f2fa9407688b77f47d9fcc47780eed57f3c6bb13fc08d4dda41a9039fbacdd80",
+      "parent_config_path": "configs/phase2_training_v2.json",
+      "parent_config_file_sha256": "a649bf14df57230d5db602f008f6b2c064d784f75c951d2de34ed6a8f9a5f94b",
+      "parent_config_canonical_sha256": "2256f68ce529affc8553dd79979b4928860793428a5c25b3fe4f2702999818db",
+      "f1": 8,
+      "depth": 2,
+      "f2": 16,
+      "matched_update_budget": 100000,
+      "effective_batch_size": 256,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "exact_differences_from_parent": {
+        "source_pretraining.architecture.f1": {
+          "from": 8,
+          "to": 8
+        },
+        "source_pretraining.architecture.f2": {
+          "from": 16,
+          "to": 16
+        },
+        "source_pretraining.matched_update_budget": {
+          "from": 20000,
+          "to": 100000
+        },
+        "source_pretraining.checkpoint_selection": {
+          "from": "fixed_20000_updates",
+          "to": "fixed_100000_updates"
+        }
+      }
+    },
+    {
+      "recipe_id": "C_wide_20k",
+      "purpose": "Wider EEGNet capacity at original 20k budget",
+      "config_path": "configs/phase2_006b_recipes/C_wide_20k.json",
+      "config_file_sha256": "495df012d0eee9506d112075ea73f69c55e53e6fd9160061495742e09400f731",
+      "config_canonical_sha256": "f268e3e3455cebada11fc90eaff634ed7d17b1f070135cc0f10aec14289018b3",
+      "parent_config_path": "configs/phase2_training_v2.json",
+      "parent_config_file_sha256": "a649bf14df57230d5db602f008f6b2c064d784f75c951d2de34ed6a8f9a5f94b",
+      "parent_config_canonical_sha256": "2256f68ce529affc8553dd79979b4928860793428a5c25b3fe4f2702999818db",
+      "f1": 32,
+      "depth": 2,
+      "f2": 64,
+      "matched_update_budget": 20000,
+      "effective_batch_size": 256,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "exact_differences_from_parent": {
+        "source_pretraining.architecture.f1": {
+          "from": 8,
+          "to": 32
+        },
+        "source_pretraining.architecture.f2": {
+          "from": 16,
+          "to": 64
+        },
+        "source_pretraining.matched_update_budget": {
+          "from": 20000,
+          "to": 20000
+        },
+        "source_pretraining.checkpoint_selection": {
+          "from": "fixed_20000_updates",
+          "to": "fixed_20000_updates"
+        }
+      }
+    },
+    {
+      "recipe_id": "D_wide_100k",
+      "purpose": "Wider EEGNet capacity + 100k budget interaction",
+      "config_path": "configs/phase2_006b_recipes/D_wide_100k.json",
+      "config_file_sha256": "bc92a3e140de07a9dc65559aec9bcc0592a4233fbc446610622f5446518d8b33",
+      "config_canonical_sha256": "a9bc0a8f946919aa55a241f1cd9e44c76b05ed985b55f03bd1b04dd86fe33eac",
+      "parent_config_path": "configs/phase2_training_v2.json",
+      "parent_config_file_sha256": "a649bf14df57230d5db602f008f6b2c064d784f75c951d2de34ed6a8f9a5f94b",
+      "parent_config_canonical_sha256": "2256f68ce529affc8553dd79979b4928860793428a5c25b3fe4f2702999818db",
+      "f1": 32,
+      "depth": 2,
+      "f2": 64,
+      "matched_update_budget": 100000,
+      "effective_batch_size": 256,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "exact_differences_from_parent": {
+        "source_pretraining.architecture.f1": {
+          "from": 8,
+          "to": 32
+        },
+        "source_pretraining.architecture.f2": {
+          "from": 16,
+          "to": 64
+        },
+        "source_pretraining.matched_update_budget": {
+          "from": 20000,
+          "to": 100000
+        },
+        "source_pretraining.checkpoint_selection": {
+          "from": "fixed_20000_updates",
+          "to": "fixed_100000_updates"
+        }
+      }
+    }
+  ]
+}

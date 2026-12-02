@@ -1,0 +1,20 @@
+{
+  "schema": "bciciv-supervisor-exploratory-v1",
+  "status": "frozen_before_new_run234_scoring",
+  "interpretation": "Exploratory supervised request policy; Runs 2-4 informed prior work and are not untouched confirmation. Not reinforcement learning or live BCI.",
+  "subjects": ["a", "b", "f", "g"],
+  "fit_and_calibration_run": 1,
+  "evaluation_runs": [2, 3, 4],
+  "features": "Nine-channel CAR, causal 8-30 Hz fourth-order Butterworth; log variance over trailing 0.75, 1.5, 2.0 seconds and current minus previous 0.25-second log variance features. First prediction 2.25 seconds, then 4 Hz.",
+  "models": ["learned_eeg_slot", "matched_eeg_only", "blind_slot_clock"],
+  "estimator": {"name": "HistGradientBoostingClassifier", "max_iter": 100, "max_leaf_nodes": 7, "learning_rate": 0.05, "l2_regularization": 1.0, "min_samples_leaf": 30, "early_stopping": false, "random_state": 20261130},
+  "rest_training_weight": 2.0,
+  "cv": "Five contiguous Run-1 folds, leave each block out with a 2.5-second endpoint guard (covers 2.25-second feature support). No learned preprocessing outside folds. Causal IIR filtering runs continuously; guard does not imply independent trials.",
+  "threshold_grid": {"start": 0.05, "stop": 0.99, "count": 95, "hold_fallback": 1.1},
+  "selection": "OOF emitted false starts per annotated REST minute <=3.0, then most detected imagery episodes, fewer false starts, higher threshold. No rounded metrics used for feasibility.",
+  "scheduler": "All three new methods share one start per complete 20-second slot, >=3.0 seconds remaining, 0.5-second below-0.5 rearm and 1.0-second refractory. Busy/armed are hard action constraints, not learned abilities. Phase and remaining time are learned inputs only for slot models.",
+  "comparisons": "Replay exact frozen accumulator, single-frame and periodic requests; also a state-constrained frozen accumulator ablation. Their original calibration is unchanged; report actual evaluation false-start rates, not a claim of matched achieved rates.",
+  "physics": "Existing 80 start offsets x 3 seeds per embodiment, one request starts one lift. Franka external BC-RNN; Tesollo scripted grasp. Retention uses each versioned harness's own criteria; no new physics trials or independently learned robot skill.",
+  "aggregation": "All four participants retained. Per-person episode and false-start metrics, equal-person rates, retained counts as three-robot-seed means; seeds are not people. Transition starts reported separately.",
+  "stop": "Fit once on Run 1, save model/calibration and input/code hashes, then score Runs 2-4 once. No retuning after evaluation. Preserve failures."
+}
