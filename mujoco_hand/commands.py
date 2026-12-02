@@ -27,6 +27,8 @@ def load_decoder_trials(path):
         raise ValueError("Decoder predictions must be a nonempty list.")
     seen, trials = set(), []
     for row in rows:
+        if row.get("task") not in (None, "hand_open_close"):
+            raise ValueError("Hand adapter rejects other tasks, including wrist predictions.")
         key = row["trial_id"]
         if not isinstance(key, str) or not key or key in seen:
             raise ValueError("Trial IDs must be nonempty and unique.")
