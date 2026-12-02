@@ -16,6 +16,17 @@ an anchored base, independent position servos and disabled self-collision.
 Wrist/base actuator targets stay neutral. The setup and training commands
 are in `mujoco_hand/README.md`.
 
+The active decoder/simulation vocabulary is REST/HOLD, OPEN and CLOSE.
+Forearm rotation is deferred because the current simulation has no forearm
+rotation degree of freedom.
+
+The separate `codex/mujoco-eeg-monitor` work adds a companion EEG display,
+sample-clock-synchronized replay of saved Ofner decisions, and reproducible
+randomized surrogates from development runs. Synthetic episode exports default
+to HOLD; the continuous demo uses explicitly labeled scheduled commands, a
+1.5-second initial HOLD and 0.75x playback. Neither synthetic path performs
+decoder inference. See `eeg_hand_monitor.md` for setup and scope.
+
 The adapter consumes the saved early MRCP few-shot decoder's emitted
 `output` field. Each test trial becomes a separate simulation episode,
 and its ground-truth label is reserved for evaluation. The 100,096-step
@@ -27,12 +38,18 @@ further implementation.
 
 ## Current Ofner decoder work
 
-The new-participant primer uses causal filtering, a REST-aligned 8–30 Hz
-parent with a 0.65 movement gate, and a 15–25 Hz OPEN/CLOSE child.
-Six labeled REST windows from the target person's first run define their
-alignment references. See `configs/ofner_new_participant.json` and
-`ofner_child_sweep.md` for feature preparation and model export. The older
-`configs/ofner_primary.json` records the cleaned same-participant candidate.
+The finalized hand-grasp module for this phase is
+`configs/hand_grasp_reference9_car_v1.json`, selected variant `reference9_car`.
+It uses nine-channel CAR, a causal REST-aligned 8–30 Hz parent at 0.65, and
+the causal 0.3–3 Hz early MRCP source/local child blend with equal probability
+weights. Six run-1 REST trials supply target alignment; runs 2–4 supply 18
+OPEN and 18 CLOSE calibration trials. Further tuning is deferred; future
+changes require separate experiments/versions and explicit promotion.
+`frozen_hand_grasp.md` records the contract, preserved results, and checksummed
+five-fold model bundles under `outputs/hand_grasp_reference9_car_v1/`.
+The common primer in `configs/ofner_new_participant.json` retains its earlier
+beta-child reference for historical experiments. `configs/ofner_primary.json`
+remains the historical cleaned same-participant candidate.
 
 The current experiments cover Ofner people 1–5, independently numbered from
 the PhysioNet sample. Every one of these Ofner participants has now informed
@@ -58,6 +75,14 @@ protocols and results are recorded in these guides.
   calibration trials reached 56.4% child-only BA on later runs, versus 50.3%
   for its paired zero-shot MRCP model. Wrong subtype per true movement fell
   from 19.2% to 13.9%. This passed the recorded follow-up screen.
+- `ofner_montage.md` compares the locked early MRCP blend across 9-, 8-,
+  15- and 22-channel sensorimotor montages, CAR/native reference, and two
+  conditional 15-channel parent / 22-channel child combinations. All exact
+  labels were present in the 50 recordings. The 9-channel baseline reproduced
+  at 56.4% child BA and 44.4% system BA; none of seven alternatives passed
+  the requested screening rule. Keep the nine-channel reference. Results
+  and independent audits are in `outputs/ofner2017_montage_20261201/`;
+  simulation remains disconnected from this comparison.
 
 The training and evaluation entry points are the matching modules under
 `eeg_decoder/`. The Ofner GDF recordings, model artifacts, replay traces and

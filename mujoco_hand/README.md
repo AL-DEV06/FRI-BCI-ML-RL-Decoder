@@ -35,6 +35,11 @@ In VS Code, choose `.venv-mujoco/Scripts/python.exe` as the interpreter
 while working on this package. The existing `.venv` runs the EEG
 experiments. Root-directory execution makes both local packages available.
 
+For a separate EEG waveform/frequency window alongside the hand, install
+`requirements-mujoco-eeg.txt` and follow the
+[synchronized EEG replay guide](../docs/eeg_hand_monitor.md). It covers original
+Ofner replay and training-run-derived randomized signal demonstrations.
+
 The downloader checks each upstream Git blob and records SHA-256 hashes.
 The builder verifies those hashes before conversion. Downloads, generated
 MJCF, the upstream MIT license and the asset manifest are saved in the
@@ -69,8 +74,11 @@ field and validates unique trial IDs and movement scores. The true
 `label` is used only by the evaluator. The controller observation
 contains joint state, servo targets and the emitted command.
 
-The current best child experiment saves the early MRCP source/local
-blend with 18 target calibration trials per class at the path below.
+The frozen hand-grasp module is `hand_grasp_reference9_car_v1`, documented in
+[the frozen module contract](../docs/frozen_hand_grasp.md). It fixes the
+nine-channel CAR, 8–30 Hz parent at 0.65 and early MRCP source/local blend
+with 18 target calibration trials per class. The compatible historical
+predictions used by the commands below are reproduced by the frozen version.
 It scores runs 5–10 after calibration on earlier runs. Each saved trial
 becomes a separate simulated episode. The file contains one decision per
 trial and supplies no continuous acquisition timing.
