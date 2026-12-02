@@ -26,6 +26,19 @@ See the [frozen module contract](docs/frozen_hand_grasp.md) and
 [versioned registry](configs/hand_grasp_reference9_car_v1.json). Further decoder
 changes belong to separate experiments; the v1 configuration and evidence stay fixed.
 
+The separate [PerezBlanco wrist benchmark](docs/perezblanco_wrist.md) evaluates
+four-direction motor execution EEG with eight channels and isolated wrist
+labels. It preserves the frozen Ofner hand module and keeps simulation disconnected.
+
+The opt-in [dual EEG observation wrapper](docs/mujoco_dual_bci.md) pairs these
+offline MI/ME results through a joint-trial sampler and a separate 80-observation,
+20-action RUKA environment. Wrapper checks and a 32-step PPO smoke run are
+complete. The separate [CPU controller benchmark](docs/mujoco_dual_bci_rl.md)
+adds observation-only neutral/EMA baselines, native-control and synergy PPO,
+matched normalization checkpoints and paired held-out simulation evaluation.
+The 2026-12-02 pilot completed 300,000 steps per PPO variant. Classical EMA + PD
+had the highest mean return; neither trained PPO variant beat the baselines.
+
 The optional [parallel EEG monitor](docs/eeg_hand_monitor.md) shows original
 Ofner waveforms and frequency power beside the hand, with synchronized saved
 decoder decisions. It also supports reproducible randomized signals derived

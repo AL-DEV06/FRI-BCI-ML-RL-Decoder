@@ -1,6 +1,6 @@
 # Combined EEG and simulation handoff
 
-Updated 2026-12-01. RUKA-v2 MuJoCo development is on
+Updated 2026-12-02. RUKA-v2 MuJoCo development is on
 `codex/mujoco-ruka-v2`. The branch `codex/ofner-decoder-experiments-20261130`
 extends `codex/integrate-eeg-experiments`, which combines Angel's EEG work
 with Mario's `codex/isaaclab-project-scaffold` at `376927c` and
@@ -19,6 +19,18 @@ are in `mujoco_hand/README.md`.
 The active decoder/simulation vocabulary is REST/HOLD, OPEN and CLOSE.
 Forearm rotation is deferred because the current simulation has no forearm
 rotation degree of freedom.
+
+An opt-in dual EEG environment is now in `mujoco_hand/dual_bci_env.py`:
+80 observations, 20 actions (18 finger joint servos + base_pitch/wrist_yaw),
+with the separate base_yaw neutral. It resamples complete frozen Ofner and
+PerezBlanco trial outcomes via `dual_eeg_sampler.py`; this is a hybrid MI/ME
+emulator from independent cohorts. It preserves within-module gate/child
+dependence, not measured temporal or cross-module brain correlations. See
+`mujoco_dual_bci.md` for the contract and verified checks. Two 16-step PPO
+rollouts passed without saving a model. The separate CPU benchmark now adds
+neutral/EMA baselines, ten-frame native and synergy PPO, matched normalization
+checkpoints, and paired simulation evaluation. See `mujoco_dual_bci_rl.md` for
+the protocol and the local dated output report for measured results.
 
 The separate `codex/mujoco-eeg-monitor` work adds a companion EEG display,
 sample-clock-synchronized replay of saved Ofner decisions, and reproducible
@@ -83,6 +95,16 @@ protocols and results are recorded in these guides.
   the requested screening rule. Keep the nine-channel reference. Results
   and independent audits are in `outputs/ofner2017_montage_20261201/`;
   simulation remains disconnected from this comparison.
+- `perezblanco_wrist.md` records the isolated four-direction EEG-only motor
+  execution benchmark, with continuous visual feedback (not imagery). Five
+  metadata-verified right-handed people supply 1,000 held-person movement
+  trials plus 1,000 matched REST windows. The native MRCP blend led eight
+  variants at 48.0% child BA / 35.3% system BA; CAR primary scored 47.6% /
+  34.8%. Axis accuracy was 60.3%, with 79.6% polarity conditional on the correct
+  axis. Native movement HOLD was 58.6%, REST false activation 7.9%, and 49.0%
+  of forwarded movements chose a wrong direction. Results and wrapper profile
+  are in `outputs/perezblanco2026_wrist_20261201/`. The Ofner hand freeze is
+  unchanged and no wrist model is connected to simulation.
 
 The training and evaluation entry points are the matching modules under
 `eeg_decoder/`. The Ofner GDF recordings, model artifacts, replay traces and
