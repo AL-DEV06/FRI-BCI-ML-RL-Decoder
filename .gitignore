@@ -5,6 +5,7 @@ __pycache__/
 .pytest_cache/
 data/
 outputs/
+MJDATA.TXT
 *.egg-info/
 logs/
 simulation/build/
