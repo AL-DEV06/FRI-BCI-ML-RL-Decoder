@@ -1,0 +1,111 @@
+{
+  "schema_version": "phase2-training-protocol-v2",
+  "split_config": "configs/phase2_stieger_split.json",
+  "figshare_manifest": "results/phase2_stieger_audit_2026-11-19/stieger_figshare_manifest.json",
+  "output_dir": "results/phase2_v2_cued_ud_2026-11-21",
+  "drive_subdir": "phase2_v2_cued_ud",
+  "endpoint_name": "cued_cross_day_ud_decoding",
+  "visual_target_disclosure": "Visual target indicates assigned class during cue and feedback; evaluates cued cross-day decoding, not un-cued timing.",
+  "preprocessing": {
+    "channels": ["C3", "Cz", "C4", "C1", "C2", "FC1", "FC2", "CP1", "CP2"],
+    "raw_srate_hz": 1000,
+    "shard_srate_hz": 100,
+    "shard_lowpass_hz": 40.0,
+    "bandpass_hz": [8.0, 30.0],
+    "filter_order": 4,
+    "causal_filter": "sosfilt_step_zi",
+    "step_s": 0.25,
+    "primary_window_s": 2.0,
+    "sensitivity_window_s": 1.0,
+    "alignment": "euclidean_per_session_train_only"
+  },
+  "endpoint_definitions": {
+    "primary_endpoint": {
+      "tasknumber": 2,
+      "positive_targetnumber": 3,
+      "negative_targetnumber": 4,
+      "decision_per_trial": 1,
+      "end_time_ms": 3999.0,
+      "window_s": 2.0,
+      "require_both_ends_in_feedback": true
+    },
+    "sensitivity_endpoint": {
+      "tasknumber": 2,
+      "positive_targetnumber": 3,
+      "negative_targetnumber": 4,
+      "decision_per_trial": 1,
+      "end_time_ms": 2999.0,
+      "window_s": 1.0,
+      "require_both_ends_in_feedback": true
+    },
+    "matched_trial_controls_on_primary_ids": [
+      {"name": "precue_m1ms_clean_1s", "end_time_ms": -1.0, "window_s": 1.0, "note": "strictly within [-1000, 0) ms"},
+      {"name": "precue_m1ms_legacy_endpoint_only_2s", "end_time_ms": -1.0, "window_s": 2.0, "note": "endpoint-only_legacy reaches < -1000ms"},
+      {"name": "visible_cue_p1999ms_2s", "end_time_ms": 1999.0, "window_s": 2.0, "note": "visible target display before feedback"}
+    ]
+  },
+  "source_pretraining": {
+    "task_type": "v2_binary_ud",
+    "tasknumber": 2,
+    "classes": {
+      "0": "feedback_deliberate_relax (tasknumber==2, targetnumber==4)",
+      "1": "feedback_active_mi (tasknumber==2, targetnumber==3)"
+    },
+    "architecture": {
+      "backbone": "EEGNet8",
+      "f1": 8,
+      "depth": 2,
+      "f2": 16,
+      "dropout": 0.25,
+      "n_classes": 2
+    },
+    "scales": ["scale_10pct", "scale_30pct"],
+    "pilot_scales": ["scale_10pct", "scale_30pct"],
+    "conditional_scale": "scale_100pct",
+    "seeds": [0, 1, 2],
+    "matched_update_budget": 20000,
+    "checkpoint_selection": "fixed_20000_updates",
+    "effective_batch_size": 256,
+    "checkpoint_every_updates": 500,
+    "eval_every_updates": 500,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "class_weighting": "inverse_sqrt_freq",
+    "default_batch_size_by_gpu": {
+      "H100": 256,
+      "A100": 256,
+      "L4": 256,
+      "T4": 128,
+      "CPU": 64
+    }
+  },
+  "target_calibration_and_comparison": {
+    "calibration_allowance": "earliest_eligible_session_per_target",
+    "evaluation_policy": "remaining_later_sessions_no_refitting",
+    "adapt_updates": 200,
+    "adapt_batch_size": 32,
+    "adapt_lr": 0.0005,
+    "adapt_weight_decay": 0.0001,
+    "compared_methods": [
+      "classical_riemannian_lda",
+      "scratch_eegnet",
+      "pretrained_eegnet"
+    ]
+  },
+  "aggregation_and_scale_rule": {
+    "metric": "roc_auc",
+    "aggregation_hierarchy": "within_session -> participant_mean_sessions -> participant_mean_seeds -> equal_8person_mean",
+    "require_all_dev_subjects_defined": true,
+    "advance_13_to_44_rule": {
+      "source_scale_candidate": "scale_30pct",
+      "source_scale_next": "scale_100pct",
+      "baseline_selection": "stronger_8person_mean_between_classical_and_scratch",
+      "min_mean_auc_gain_over_stronger_baseline": 0.02,
+      "min_positive_paired_participants": 5,
+      "total_dev_participants": 8,
+      "decision_action_if_met": "advance_to_scale_100pct_44_source_people",
+      "decision_action_if_missed": "publish_two_scale_curve_controls_and_stop",
+      "test_partition_policy": "keep_10_test_subjects_unopened_during_development"
+    }
+  }
+}

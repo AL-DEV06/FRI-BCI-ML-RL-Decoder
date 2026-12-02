@@ -1,0 +1,149 @@
+{
+  "aggregation_and_scale_rule": {
+    "advance_13_to_44_rule": {
+      "baseline_selection": "stronger_8person_mean_between_classical_and_scratch",
+      "decision_action_if_met": "advance_to_scale_100pct_44_source_people",
+      "decision_action_if_missed": "publish_two_scale_curve_controls_and_stop",
+      "min_mean_auc_gain_over_stronger_baseline": 0.02,
+      "min_positive_paired_participants": 5,
+      "source_scale_candidate": "scale_30pct",
+      "source_scale_next": "scale_100pct",
+      "test_partition_policy": "keep_10_test_subjects_unopened_during_development",
+      "total_dev_participants": 8
+    },
+    "aggregation_hierarchy": "within_session -> participant_mean_sessions -> participant_mean_seeds -> equal_8person_mean",
+    "metric": "roc_auc",
+    "require_all_dev_subjects_defined": true
+  },
+  "drive_subdir": "phase2_v2_cued_ud",
+  "endpoint_definitions": {
+    "matched_trial_controls_on_primary_ids": [
+      {
+        "end_time_ms": -1.0,
+        "name": "precue_m1ms_clean_1s",
+        "note": "strictly within [-1000, 0) ms",
+        "window_s": 1.0
+      },
+      {
+        "end_time_ms": -1.0,
+        "name": "precue_m1ms_legacy_endpoint_only_2s",
+        "note": "endpoint-only_legacy reaches < -1000ms",
+        "window_s": 2.0
+      },
+      {
+        "end_time_ms": 1999.0,
+        "name": "visible_cue_p1999ms_2s",
+        "note": "visible target display before feedback",
+        "window_s": 2.0
+      }
+    ],
+    "primary_endpoint": {
+      "decision_per_trial": 1,
+      "end_time_ms": 3999.0,
+      "negative_targetnumber": 4,
+      "positive_targetnumber": 3,
+      "require_both_ends_in_feedback": true,
+      "tasknumber": 2,
+      "window_s": 2.0
+    },
+    "sensitivity_endpoint": {
+      "decision_per_trial": 1,
+      "end_time_ms": 2999.0,
+      "negative_targetnumber": 4,
+      "positive_targetnumber": 3,
+      "require_both_ends_in_feedback": true,
+      "tasknumber": 2,
+      "window_s": 1.0
+    }
+  },
+  "endpoint_name": "cued_cross_day_ud_decoding",
+  "figshare_manifest": "results/phase2_stieger_audit_2026-11-19/stieger_figshare_manifest.json",
+  "output_dir": "results/phase2_v2_cued_ud_2026-11-21",
+  "preprocessing": {
+    "alignment": "euclidean_per_session_train_only",
+    "bandpass_hz": [
+      8.0,
+      30.0
+    ],
+    "causal_filter": "sosfilt_step_zi",
+    "channels": [
+      "C3",
+      "Cz",
+      "C4",
+      "C1",
+      "C2",
+      "FC1",
+      "FC2",
+      "CP1",
+      "CP2"
+    ],
+    "filter_order": 4,
+    "primary_window_s": 2.0,
+    "raw_srate_hz": 1000,
+    "sensitivity_window_s": 1.0,
+    "shard_lowpass_hz": 40.0,
+    "shard_srate_hz": 100,
+    "step_s": 0.25
+  },
+  "schema_version": "phase2-training-protocol-v2",
+  "source_pretraining": {
+    "architecture": {
+      "backbone": "EEGNet8",
+      "depth": 2,
+      "dropout": 0.25,
+      "f1": 32,
+      "f2": 64,
+      "n_classes": 2
+    },
+    "checkpoint_every_updates": 500,
+    "checkpoint_selection": "fixed_20000_updates",
+    "class_weighting": "inverse_sqrt_freq",
+    "classes": {
+      "0": "feedback_deliberate_relax (tasknumber==2, targetnumber==4)",
+      "1": "feedback_active_mi (tasknumber==2, targetnumber==3)"
+    },
+    "conditional_scale": "scale_100pct",
+    "default_batch_size_by_gpu": {
+      "A100": 256,
+      "CPU": 64,
+      "H100": 256,
+      "L4": 256,
+      "T4": 128
+    },
+    "effective_batch_size": 256,
+    "eval_every_updates": 500,
+    "lr": 0.001,
+    "matched_update_budget": 20000,
+    "pilot_scales": [
+      "scale_10pct",
+      "scale_30pct"
+    ],
+    "scales": [
+      "scale_10pct",
+      "scale_30pct"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "task_type": "v2_binary_ud",
+    "tasknumber": 2,
+    "weight_decay": 0.0001
+  },
+  "split_config": "configs/phase2_stieger_split.json",
+  "target_calibration_and_comparison": {
+    "adapt_batch_size": 32,
+    "adapt_lr": 0.0005,
+    "adapt_updates": 200,
+    "adapt_weight_decay": 0.0001,
+    "calibration_allowance": "earliest_eligible_session_per_target",
+    "compared_methods": [
+      "classical_riemannian_lda",
+      "scratch_eegnet",
+      "pretrained_eegnet"
+    ],
+    "evaluation_policy": "remaining_later_sessions_no_refitting"
+  },
+  "visual_target_disclosure": "Visual target indicates assigned class during cue and feedback; evaluates cued cross-day decoding, not un-cued timing."
+}

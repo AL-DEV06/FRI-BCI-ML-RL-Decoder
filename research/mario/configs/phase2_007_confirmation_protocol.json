@@ -1,0 +1,316 @@
+{
+  "schema_version": "phase2-007-confirmation-protocol-v1",
+  "protocol_id": "task007_stieger_reserved10_cued_ud_confirmation",
+  "defined_date": "2026-11-30",
+  "chronology_disclosure": {
+    "selection_stage": "defined_after_development_results_and_before_reserved_evaluation",
+    "development_evidence_inspected": [
+      "results/phase2_v2_cued_ud_2026-11-21/",
+      "results/phase2_v2_detailed_eval_2026-11-23/",
+      "results/phase2_capacity_budget_006B_v2_2026-11-30/",
+      "outputs/stream_validity_audit_004c_84dev/",
+      "outputs/agent_bridge/007_codex_campaign_review_2026-11-30.json"
+    ],
+    "reserved_test_signals_inspected_at_definition": false,
+    "post_confirmation_search_prohibited": true,
+    "environment_shift_note": "Pilot 4/13-source pretraining ran on Colab NVIDIA A100 (bf16); 44-source 006B pretraining and all confirmation runs execute on local NVIDIA GeForce RTX 5060 Laptop GPU (source pretraining bf16; personal adaptation and evaluation float32 without autocast)."
+  },
+  "candidate_pretrained_set": [
+    {
+      "recipe_id": "pilot_scale_10pct_4src_20k",
+      "dev_mean_auc_full_precision": 0.689587,
+      "source_updates": 20000,
+      "trainable_parameters": 1418,
+      "n_source_participants": 4,
+      "architecture": {"backbone": "EEGNet8", "f1": 8, "depth": 2, "f2": 16, "dropout": 0.25, "n_classes": 2},
+      "seeds": [0, 1, 2]
+    },
+    {
+      "recipe_id": "pilot_scale_30pct_13src_20k",
+      "dev_mean_auc_full_precision": 0.714168,
+      "source_updates": 20000,
+      "trainable_parameters": 1418,
+      "n_source_participants": 13,
+      "architecture": {"backbone": "EEGNet8", "f1": 8, "depth": 2, "f2": 16, "dropout": 0.25, "n_classes": 2},
+      "seeds": [0, 1, 2]
+    },
+    {
+      "recipe_id": "A_small_20k",
+      "dev_mean_auc_full_precision": 0.736394255095939,
+      "source_updates": 20000,
+      "trainable_parameters": 1418,
+      "n_source_participants": 44,
+      "architecture": {"backbone": "EEGNet8", "f1": 8, "depth": 2, "f2": 16, "dropout": 0.25, "n_classes": 2},
+      "seeds": [0, 1, 2]
+    },
+    {
+      "recipe_id": "B_small_100k",
+      "dev_mean_auc_full_precision": 0.7343976826718688,
+      "source_updates": 100000,
+      "trainable_parameters": 1418,
+      "n_source_participants": 44,
+      "architecture": {"backbone": "EEGNet8", "f1": 8, "depth": 2, "f2": 16, "dropout": 0.25, "n_classes": 2},
+      "seeds": [0, 1, 2]
+    },
+    {
+      "recipe_id": "C_wide_20k",
+      "dev_mean_auc_full_precision": 0.6992716146554927,
+      "source_updates": 20000,
+      "trainable_parameters": 8738,
+      "n_source_participants": 44,
+      "architecture": {"backbone": "EEGNet8", "f1": 32, "depth": 2, "f2": 64, "dropout": 0.25, "n_classes": 2},
+      "seeds": [0, 1, 2]
+    },
+    {
+      "recipe_id": "D_wide_100k",
+      "dev_mean_auc_full_precision": 0.6969882789147938,
+      "source_updates": 100000,
+      "trainable_parameters": 8738,
+      "n_source_participants": 44,
+      "architecture": {"backbone": "EEGNet8", "f1": 32, "depth": 2, "f2": 64, "dropout": 0.25, "n_classes": 2},
+      "seeds": [0, 1, 2]
+    }
+  ],
+  "pretrained_selection_rule": {
+    "criterion": "highest_dev_mean_auc_full_precision_averaged_over_seeds_0_1_2",
+    "exact_tie_breakers": [
+      "fewer_source_updates",
+      "fewer_trainable_parameters",
+      "fewer_source_participants",
+      "lexicographic_recipe_id"
+    ],
+    "selected_recipe_id": "A_small_20k",
+    "selected_method_key": "A_small_20k_pretrained",
+    "selected_source_scale": "scale_100pct",
+    "selected_n_source_participants": 44,
+    "selected_source_updates_per_seed": 20000,
+    "selected_architecture": {
+      "backbone": "EEGNet8",
+      "f1": 8,
+      "depth": 2,
+      "f2": 16,
+      "dropout": 0.25,
+      "n_classes": 2,
+      "trainable_parameters": 1418,
+      "classifier_weight_shape": [2, 96]
+    },
+    "selected_config_path": "configs/phase2_training_v2.json",
+    "selected_config_sha256": "a649bf14df57230d5db602f008f6b2c064d784f75c951d2de34ed6a8f9a5f94b",
+    "frozen_recipe_config_path": "results/phase2_capacity_budget_006B_v2_2026-11-30/A_small_20k/config_frozen.json",
+    "frozen_recipe_config_sha256": "33adb9ec879fc0380df6e108fa41f801d91d71039bb642bd4ff38d6c949c1e26",
+    "selected_checkpoints": {
+      "0": {
+        "job_id": "v2_scale_100pct_seed0_w2.0s",
+        "path": "results/phase2_capacity_budget_006B_v2_2026-11-30/A_small_20k/checkpoints/v2_scale_100pct_seed0_w2.0s/ckpt_final.pt",
+        "sha256": "33964792f98363e11daf32e994682e2a773c04a7b0f6c135f1fc5243cdd868bc",
+        "required_step": 20000
+      },
+      "1": {
+        "job_id": "v2_scale_100pct_seed1_w2.0s",
+        "path": "results/phase2_capacity_budget_006B_v2_2026-11-30/A_small_20k/checkpoints/v2_scale_100pct_seed1_w2.0s/ckpt_final.pt",
+        "sha256": "364aa221aba3b9a5621bf865b4e5c3393aab445c103532942d3f2031a3c756f1",
+        "required_step": 20000
+      },
+      "2": {
+        "job_id": "v2_scale_100pct_seed2_w2.0s",
+        "path": "results/phase2_capacity_budget_006B_v2_2026-11-30/A_small_20k/checkpoints/v2_scale_100pct_seed2_w2.0s/ckpt_final.pt",
+        "sha256": "b30c8265ca11c896cc5fd23c543e5709bd5c82c4812a0641882f13852f363e5b",
+        "required_step": 20000
+      }
+    }
+  },
+  "comparator_selection_rule": {
+    "criterion": "strongest_dev_baseline_family_collapsing_repeated_evaluations",
+    "candidate_baseline_families": [
+      {
+        "method_key": "classical_riemannian_lda",
+        "repeated_dev_mean_aucs": [0.6442485426028516],
+        "collapsed_dev_mean_auc": 0.6442485426028516,
+        "trainable_parameters": null,
+        "seeds": null
+      },
+      {
+        "method_key": "scratch_small_8_16",
+        "repeated_dev_mean_aucs": [0.688307, 0.6882976139843883, 0.6883046139888662],
+        "collapsed_dev_mean_auc": 0.6883030759910848,
+        "architecture": {"backbone": "EEGNet8", "f1": 8, "depth": 2, "f2": 16, "dropout": 0.25, "n_classes": 2},
+        "trainable_parameters": 1418,
+        "seeds": [0, 1, 2]
+      },
+      {
+        "method_key": "scratch_wide_32_64",
+        "repeated_dev_mean_aucs": [0.7039110240239937, 0.7039158082282554],
+        "collapsed_dev_mean_auc": 0.7039134161261246,
+        "architecture": {"backbone": "EEGNet8", "f1": 32, "depth": 2, "f2": 64, "dropout": 0.25, "n_classes": 2},
+        "trainable_parameters": 8738,
+        "seeds": [0, 1, 2]
+      }
+    ],
+    "primary_comparator": {
+      "method_key": "scratch_wide_32_64",
+      "config_reference_path": "configs/phase2_006b_recipes/C_wide_20k.json",
+      "config_reference_sha256": "495df012d0eee9506d112075ea73f69c55e53e6fd9160061495742e09400f731",
+      "architecture": {
+        "backbone": "EEGNet8",
+        "f1": 32,
+        "depth": 2,
+        "f2": 64,
+        "dropout": 0.25,
+        "n_classes": 2,
+        "trainable_parameters": 8738,
+        "classifier_weight_shape": [2, 384]
+      },
+      "seeds": [0, 1, 2],
+      "interpretation_note": "Primary wider-scratch contrast measures performance against the stronger development baseline family and is NOT a pure pretraining ablation because width differs (f1/f2 = 8/16 vs 32/64)."
+    },
+    "secondary_comparators": [
+      {
+        "method_key": "scratch_small_8_16",
+        "architecture": {
+          "backbone": "EEGNet8",
+          "f1": 8,
+          "depth": 2,
+          "f2": 16,
+          "dropout": 0.25,
+          "n_classes": 2,
+          "trainable_parameters": 1418,
+          "classifier_weight_shape": [2, 96]
+        },
+        "seeds": [0, 1, 2],
+        "purpose": "Prespecified architecture-matched secondary comparison isolating cross-participant pretraining benefit at fixed 8/16 architecture."
+      },
+      {
+        "method_key": "classical_riemannian_lda",
+        "architecture": null,
+        "seeds": null,
+        "purpose": "Prespecified classical OAS covariance + Riemannian tangent-space + shrinkage LDA secondary comparison."
+      }
+    ]
+  },
+  "reserved_cohort_and_manifests": {
+    "split_config_path": "configs/phase2_stieger_split.json",
+    "split_config_sha256": "8b4012a361e847e574bc8912a36620d167daf292092b67a196055cfd7fb9eead",
+    "figshare_manifest_path": "results/phase2_stieger_audit_2026-11-19/stieger_figshare_manifest.json",
+    "figshare_manifest_sha256": "21e93caf4a70046fc2b6a48505729bf9be0f6c1d0a02d9be75b869da60ba14b6",
+    "figshare_manifest_norm_lf_sha256": "c4b64225fc98ebbf9cecd4b76f4bf19a1b0a72818d90efcf8e9b09ce667e8dd7",
+    "reserved_test_subjects": [5, 6, 15, 18, 20, 27, 28, 34, 50, 54],
+    "expected_reserved_participants": 10,
+    "expected_reserved_sessions": 98,
+    "expected_sessions_by_subject": {
+      "5": 7,
+      "6": 7,
+      "15": 11,
+      "18": 11,
+      "20": 7,
+      "27": 11,
+      "28": 11,
+      "34": 11,
+      "50": 11,
+      "54": 11
+    }
+  },
+  "endpoint_calibration_and_runtime_policy": {
+    "endpoint_name": "cued_cross_day_ud_decoding",
+    "primary_endpoint": {
+      "tasknumber": 2,
+      "positive_targetnumber": 3,
+      "negative_targetnumber": 4,
+      "decision_per_trial": 1,
+      "end_time_ms": 3999.0,
+      "window_s": 2.0,
+      "window_samples_at_100hz": 200,
+      "require_both_ends_in_feedback": true
+    },
+    "preprocessing": {
+      "channels": ["C3", "Cz", "C4", "C1", "C2", "FC1", "FC2", "CP1", "CP2"],
+      "raw_srate_hz": 1000,
+      "shard_srate_hz": 100,
+      "shard_lowpass_hz": 40.0,
+      "bandpass_hz": [8.0, 30.0],
+      "filter_order": 4,
+      "causal_filter": "sosfilt_step_zi",
+      "neural_alignment": "euclidean_calibration_session_only",
+      "classical_input_scaling": "unaligned_bandpassed_volts_times_1e6"
+    },
+    "calibration_and_scoring": {
+      "calibration_session_rule": "chronologically_earliest_session_with_both_eligible_classes",
+      "record_skipped_earlier_sessions": true,
+      "evaluation_sessions_rule": "all_sessions_strictly_after_calibration_without_refitting",
+      "require_identical_trial_ids_and_labels_across_methods": true,
+      "seeds": [0, 1, 2],
+      "adapt_updates": 200,
+      "adapt_batch_size": 32,
+      "adapt_lr": 0.0005,
+      "adapt_weight_decay": 0.0001,
+      "optimizer": "torch.optim.AdamW",
+      "lr_schedule": "constant_no_scheduler",
+      "grad_clip_max_norm": 5.0,
+      "weight_constraint": "EEGNet.constrain_weights_after_each_update",
+      "class_weighting": "inverse_sqrt_freq_normalized_to_unit_mean",
+      "minibatch_sampler": "numpy.random.default_rng(seed + 1000).choice(n_cal, size=min(32, n_cal), replace=(n_cal < 32))",
+      "adaptation_and_eval_precision_policy": "float32_tensors_no_autocast_shared_device_across_all_neural_methods",
+      "auc_and_export_precision": "float64_full_precision"
+    },
+    "secondary_diagnostics_and_controls": {
+      "include_classical_controls_and_full_1s": true,
+      "include_common_id_1s_vs_2s_classical": true,
+      "include_visible_cue_neural_separately_calibrated": true,
+      "include_precue_1s_neural_compatibility_guard": true
+    }
+  },
+  "primary_inference_and_decision": {
+    "aggregation_hierarchy": "within_session_full_precision_roc_auc -> mean_scorable_sessions_within_seed -> mean_seeds_0_1_2_within_participant -> equal_participant_mean",
+    "pool_trial_rows_across_participants": false,
+    "primary_contrast": {
+      "name": "A_small_20k_pretrained_minus_scratch_wide_32_64",
+      "candidate_method": "A_small_20k_pretrained",
+      "comparator_method": "scratch_wide_32_64",
+      "paired_unit": "participant",
+      "expected_n_participants": 10,
+      "bootstrap_replicates": 20000,
+      "bootstrap_rng": "numpy.random.default_rng",
+      "bootstrap_seed": 20261130,
+      "confidence_level": 0.95,
+      "percentile_bounds": [2.5, 97.5],
+      "decision_rules": {
+        "incomplete_if_n_valid_paired_lt_10": "incomplete_cohort_confirmation",
+        "supported_if_full_cohort_and_ci_low_gt_0": "supported_improvement_on_declared_endpoint",
+        "inconclusive_if_full_cohort_and_ci_spans_0": "inconclusive_interval_spans_zero",
+        "negative_if_full_cohort_and_ci_high_lt_0": "negative_worse_than_primary_comparator"
+      }
+    },
+    "secondary_descriptive_contrasts": [
+      {
+        "name": "A_small_20k_pretrained_minus_scratch_small_8_16",
+        "candidate_method": "A_small_20k_pretrained",
+        "comparator_method": "scratch_small_8_16",
+        "role": "architecture_matched_pretraining_ablation_descriptive"
+      },
+      {
+        "name": "A_small_20k_pretrained_minus_classical_riemannian_lda",
+        "candidate_method": "A_small_20k_pretrained",
+        "comparator_method": "classical_riemannian_lda",
+        "role": "pretrained_vs_classical_descriptive"
+      },
+      {
+        "name": "scratch_wide_32_64_minus_scratch_small_8_16",
+        "candidate_method": "scratch_wide_32_64",
+        "comparator_method": "scratch_small_8_16",
+        "role": "scratch_width_comparison_descriptive"
+      },
+      {
+        "name": "scratch_wide_32_64_minus_classical_riemannian_lda",
+        "candidate_method": "scratch_wide_32_64",
+        "comparator_method": "classical_riemannian_lda",
+        "role": "primary_comparator_vs_classical_descriptive"
+      }
+    ],
+    "mandatory_scope_disclosures": [
+      "Evaluates cued cross-day binary Up/Down motor-imagery vs deliberate-relaxation classification conditional on trial survival to +3999 ms with both window endpoints in feedback.",
+      "Visual target display and cursor feedback remain present during the task; visible-cue diagnostics contextualize but do not eliminate visual or feedback-related confounds.",
+      "Small confirmation cohort (N=10 reserved participants); sessions and neural seeds are nested within participant.",
+      "Confirmation model (A_small_20k) and primary comparator (scratch_wide_32_64) were selected after viewing 8-participant development results and frozen before opening any reserved participant signals.",
+      "Endpoint ROC-AUC does not by itself establish improved continuous asynchronous request timing or closed-loop robotic manipulation."
+    ]
+  }
+}

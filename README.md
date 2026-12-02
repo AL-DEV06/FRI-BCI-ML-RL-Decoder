@@ -2,6 +2,8 @@
 
 Public EEG motor-imagery decoding research for simulated robotic-hand control using machine learning and reinforcement learning.
 
+Mario's [completed studies and presentation materials](research/mario/README.md) include the matched pickup experiments, irregular request replay and cross-day EEG confirmation.
+
 See the [combined project handoff](docs/integration_handoff.md) for the current
 baseline, cleaning experiments and simulation interfaces. The
 [contribution guide](CONTRIBUTING.md) describes the repository layout and checks.
