@@ -1,0 +1,94 @@
+{
+  "schema_version": "mujoco-dual-bci-v1",
+  "hybrid_paradigm": "Ofner motor imagery hand + PerezBlanco overt motor execution wrist; separate cohorts, no synchronized dual EEG evidence",
+  "observation_modalities": [
+    "EEG decoder outputs",
+    "joint proprioception",
+    "previous action"
+  ],
+  "model_xml": "third_party/ruka_v2/scene.xml",
+  "model_sha256": "92afb3dff8eb33ffd830b0a6543dda9ab54592f84fc4bbc20de6127c2ae236ed",
+  "actuation_model": "Existing independent position servos; no MuJoCo tendons or parallel-wrist transmission simulation",
+  "sampling_mode": "per_subject",
+  "participant_pairing": "independent",
+  "concurrent_policy": "independent_concurrent",
+  "bci_tick_sec": 0.25,
+  "episode_ticks": 96,
+  "phase_ticks": [
+    8,
+    16
+  ],
+  "hand_intents": [
+    "REST",
+    "OPEN",
+    "CLOSE"
+  ],
+  "wrist_intents": [
+    "REST",
+    "WRIST_FLEXION",
+    "WRIST_EXTENSION",
+    "WRIST_RADIAL",
+    "WRIST_ULNAR"
+  ],
+  "velocity_scale_rad_sec": 20.0,
+  "max_target_rate_rad_sec": 2.0,
+  "wrist_joint_names": [
+    "base_pitch",
+    "wrist_yaw"
+  ],
+  "neutral_joint_names": [
+    "base_yaw"
+  ],
+  "wrist_setpoint_rad": 0.3,
+  "rest_setpoint": "neutral",
+  "hand_neutral_closed_fraction": 0.5,
+  "reward_weights": {
+    "hand_error": 1.0,
+    "wrist_error": 1.0,
+    "action_rate": 0.01
+  },
+  "inputs": {
+    "hand_registry": {
+      "path": "configs/hand_grasp_reference9_car_v1.json",
+      "sha256": "eb1bf81007ebb2654a78d7de163fcb10168b96244da71978dddc1848c7552f7c"
+    },
+    "wrist_predictions": [
+      {
+        "path": "outputs/perezblanco2026_wrist_20261201/native/held_01/mrcp_blend_18_predictions.json",
+        "sha256": "cd3154c1e19b481d551b7107664fb2d47dee4d3e29f562c604205c25f7ae7d8d"
+      },
+      {
+        "path": "outputs/perezblanco2026_wrist_20261201/native/held_02/mrcp_blend_18_predictions.json",
+        "sha256": "b6b6c7f5630757892315e1cb8b06f520e29ff53b04a2eb86805678f734cea5c0"
+      },
+      {
+        "path": "outputs/perezblanco2026_wrist_20261201/native/held_03/mrcp_blend_18_predictions.json",
+        "sha256": "d3b33d64030f72008f07ba57b9be8ec3a44be55336dd6fff1e2c79b0b2d5e157"
+      },
+      {
+        "path": "outputs/perezblanco2026_wrist_20261201/native/held_04/mrcp_blend_18_predictions.json",
+        "sha256": "f3d593eb3bc2019bcf59b5256ea1ce5ffa9d9ce3cba7fe9ba636758777f15461"
+      },
+      {
+        "path": "outputs/perezblanco2026_wrist_20261201/native/held_05/mrcp_blend_18_predictions.json",
+        "sha256": "4becd7f6244c9f3af7f1282cf8f6ba925b6654c9efaa9784dfc844eba2ee3a33"
+      }
+    ],
+    "wrist_lock": [
+      {
+        "path": "outputs/perezblanco2026_wrist_20261201/protocol.json",
+        "sha256": "6be5ee81b3f12672fe4f9446d1ff189054a022a628ac92e15ac4e5b709443b35"
+      },
+      {
+        "path": "outputs/perezblanco2026_wrist_20261201/independent_audit.json",
+        "sha256": "bc1d7cd1281e7c9c7e6f80aa73b6e7b12675462e2dbdd538cdad15a62b8e9b60"
+      },
+      {
+        "path": "outputs/perezblanco2026_wrist_20261201/operating_profile.json",
+        "sha256": "c53ddf4d2e1a0460852d1dd6490f6212bddfea563b1c4ea58575bc9e84fb6a6c"
+      }
+    ]
+  },
+  "replay_assumptions": "IID empirical trial resampling with replacement at 4 Hz, not measured 4 Hz sequential decoding or live EEG. Within-module joint outcomes preserved; modules sampled independently.",
+  "full_rl_training_authorized": false
+}

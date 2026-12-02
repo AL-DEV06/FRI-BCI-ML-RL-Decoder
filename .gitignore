@@ -1,8 +1,11 @@
 .venv/
+.venv-mujoco/
+third_party/ruka_v2/
 __pycache__/
 .pytest_cache/
 data/
 outputs/
+MJDATA.TXT
 *.egg-info/
 logs/
 simulation/build/

@@ -1,0 +1,5 @@
+# Isolated MuJoCo control environment; see mujoco_hand/README.md.
+mujoco==4.1.0
+gymnasium==1.2.3
+stable-baselines3==2.9.2
+numpy>=2.1,<3
