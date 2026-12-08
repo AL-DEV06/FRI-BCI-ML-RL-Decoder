@@ -13,7 +13,9 @@ Use the repository root as the working directory unless following Mario's separa
 | EEG visualization | MuJoCo environment plus `requirements-mujoco-eeg.txt` | [Replay guide](eeg_hand_monitor.md) |
 | Mario's studies | His documented runtime, from `research/mario/` | [Research README](../research/mario/README.md) |
 
-Root tests do not launch a full EEG experiment or download all datasets. Optional dependency groups may skip. MuJoCo integration tests require the downloaded RUKA model and local frozen decoder artifacts; a fresh checkout cannot claim those checks passed until prerequisites are restored. The CI workflow runs the root CPU suite with pinned decoder and Riemannian dependencies, not GPU training or artifact-dependent replay.
+Root tests do not launch a full EEG experiment or download all datasets. Optional dependency groups may skip. MuJoCo integration tests require the downloaded RUKA model and local frozen decoder artifacts; a fresh checkout cannot claim those checks passed until prerequisites are restored. The CI workflow runs the root CPU suite with the full root test dependencies, not GPU training or artifact-dependent replay.
+
+The full root suite uses `requirements-test.txt`, which includes the pinned baseline, Riemannian and offline-cleaning dependencies. Some Ofner modules import cleaning helpers even when the cleaner is disabled; installing these dependencies does not enable noncausal processing in the frozen pipeline.
 
 ## Data and assets
 

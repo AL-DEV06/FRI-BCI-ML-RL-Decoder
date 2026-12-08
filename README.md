@@ -53,11 +53,11 @@ Run commands from the repository root. The decoder and simulator use separate en
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-riemannian.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-test.txt
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-This checks the root decoder and simulator-independent contracts, including covariance experiments; optional cleaning and RL packages may cause skips. The requirements file includes the pinned decoder environment, tested with Python 3.14.3. Follow the [MuJoCo guide](mujoco_hand/README.md) for the separate control environment. Frozen models and full experiment outputs are additional prerequisites for replay and benchmark commands; the [reproduction guide](docs/REPRODUCIBILITY.md) explains what a fresh checkout contains.
+This checks the root decoder and simulator-independent contracts, including covariance and offline experiment helpers; optional RL packages may cause skips. The requirements file includes the pinned decoder environment, tested with Python 3.14.3. Follow the [MuJoCo guide](mujoco_hand/README.md) for the separate control environment. Frozen models and full experiment outputs are additional prerequisites for replay and benchmark commands; the [reproduction guide](docs/REPRODUCIBILITY.md) explains what a fresh checkout contains.
 
 To run the original PhysioNet CSP/LDA baseline:
 
