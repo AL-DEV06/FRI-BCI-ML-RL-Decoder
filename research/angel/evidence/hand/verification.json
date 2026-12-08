@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-01",
+  "main_suite": {
+    "passed": 73,
+    "skipped": 1,
+    "subtests_passed": 8,
+    "warnings": "Two pre-existing pyRiemann import deprecations"
+  },
+  "mujoco_suite": {
+    "passed": 8
+  },
+  "eeg_pip_check": "No broken requirements found",
+  "independent_audit": {
+    "passed": true,
+    "recordings_audited": 50,
+    "variants": 8,
+    "folds_per_variant": 5,
+    "finite_feature_files": 30,
+    "system_trials_per_variant": 540,
+    "movement_trials_per_variant": 360,
+    "baseline_reproduced": true,
+    "independent_metrics_recomputed": true,
+    "split_ids_disjoint": true,
+    "test_ids_identical_across_variants": true,
+    "conditional_composition_verified": true,
+    "screening_independently_recomputed": true,
+    "source_hashes_match": true
+  },
+  "simulation_connected_to_experiment": false
+}

@@ -1,0 +1,48 @@
+[
+  {
+    "variant": "native20",
+    "seed": 0,
+    "actual_timesteps": 300000,
+    "wall_seconds": 2932.5231497003697,
+    "environment_steps_per_second": 102.30098269834714,
+    "best_validation_return": -12.939158700000002,
+    "final_validation_return": -13.13206492215395,
+    "synergy": false,
+    "recurrent": false,
+    "directory": "outputs\\mujoco_dual_bci_rl_20261202\\native20_seed0",
+    "best": {
+      "model": "best_model.zip",
+      "normalization": "best_vec_normalize.pkl"
+    },
+    "final": {
+      "model": "final_model.zip",
+      "normalization": "vec_normalize.pkl"
+    },
+    "best_reload_validation_return": -12.939158762991429,
+    "best_reload_validation_check": "passed",
+    "last_callback_validation_return": -13.233915200000002
+  },
+  {
+    "variant": "synergy3",
+    "seed": 0,
+    "actual_timesteps": 300000,
+    "wall_seconds": 946.3021182999946,
+    "environment_steps_per_second": 317.02348985432013,
+    "best_validation_return": -9.636022100000002,
+    "final_validation_return": -10.412380028859479,
+    "synergy": true,
+    "recurrent": false,
+    "directory": "outputs\\mujoco_dual_bci_rl_20261202\\synergy3_seed0",
+    "best": {
+      "model": "best_model.zip",
+      "normalization": "best_vec_normalize.pkl"
+    },
+    "final": {
+      "model": "final_model.zip",
+      "normalization": "vec_normalize.pkl"
+    },
+    "best_reload_validation_return": -9.636022169247735,
+    "best_reload_validation_check": "passed",
+    "last_callback_validation_return": -10.4392306
+  }
+]

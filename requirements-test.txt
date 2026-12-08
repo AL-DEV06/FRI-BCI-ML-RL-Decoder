@@ -1,0 +1,3 @@
+# Full root CPU suite, including modules that import offline experiment helpers.
+-r requirements-riemannian.txt
+-r requirements-offline.txt

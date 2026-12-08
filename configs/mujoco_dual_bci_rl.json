@@ -1,0 +1,23 @@
+{
+  "environment_config": "configs/mujoco_dual_bci.json",
+  "output_dir": "outputs/mujoco_dual_bci_rl_20261202",
+  "training_seeds": [0],
+  "total_timesteps": 300000,
+  "n_envs": 4,
+  "vec_backend": "subproc",
+  "torch_threads": 1,
+  "n_stack": 10,
+  "normalize": {"norm_obs": true, "norm_reward": true, "clip_obs": 10.0},
+  "ppo": {"learning_rate": 0.0003, "n_steps": 250, "batch_size": 250, "n_epochs": 10, "gamma": 0.98, "gae_lambda": 0.95, "clip_range": 0.2, "ent_coef": 0.0, "net_arch": [128, 128]},
+  "validation_interval_steps": 25000,
+  "validation_seed_base": 10000,
+  "validation_episodes_per_profile": 2,
+  "evaluation_seed_base": 20000,
+  "evaluation_episodes_per_profile": 20,
+  "sampling_mode": "per_subject",
+  "concurrent_policy": "independent_concurrent",
+  "classical": {"active_tau": 0.75, "hold_tau": 2.0, "kp": 0.25, "kd": 0.02, "target_rate_rad_sec": 2.0},
+  "evaluation_profile_pairing": "same_numeric_id; distinct people across MI and ME datasets",
+  "selection_rule": "Best raw validation return selects checkpoint and top RL variant; held-out evaluation does not tune controllers.",
+  "recurrent_ppo": "Only if sb3-contrib is already installed; no dependency changes permitted."
+}
