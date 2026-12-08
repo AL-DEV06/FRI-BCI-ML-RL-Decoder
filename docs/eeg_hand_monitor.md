@@ -254,3 +254,15 @@ run with the OPEN transition at episode time 7 seconds. Headless replay
 also ran all 12 synthetic episodes and the existing PPO checkpoint on three
 recorded episodes. These checks establish software behavior, not decoding
 performance on generated signals.
+
+## Export a scripted presentation clip
+
+The optional renderer creates an MJPEG AVI containing scripted OPEN/CLOSE and wrist poses beside an Ofner-derived synthetic signal display. Motion is scheduled independently of the displayed EEG and is labeled as scripted in every frame. It is a presentation aid, not a decoder evaluation or PPO demonstration.
+
+First export a synthetic replay using the commands above, then pass its path explicitly:
+
+```powershell
+.\.venv-mujoco\Scripts\python.exe -m mujoco_hand.render_demo_video --eeg-replay outputs/eeg_hand_monitor/synthetic_s001_seed97_hold.npz --output outputs/presentation/demo.avi --fps 10
+```
+
+The renderer needs Pillow, MuJoCo assets, and the frozen hand/wrist artifacts required by `DualBCIEnv`. It refuses to overwrite an existing video. The bundled presentation renderer uses Windows Arial fonts. The generated AVI stays outside Git.

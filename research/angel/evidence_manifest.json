@@ -1,0 +1,41 @@
+{
+  "copied_on": "2026-12-07",
+  "description": "Byte-identical curated snapshots; no raw EEG, checkpoints or trial predictions.",
+  "files": [
+    {
+      "file": "evidence/hand/metrics.json",
+      "original_path": "outputs/hand_grasp_reference9_car_v1/metrics.json",
+      "sha256": "77b8f305f920f569cab5eec1fdaa8224d2f20a6ac3f68d078b949dac3b71f7b0"
+    },
+    {
+      "file": "evidence/hand/verification.json",
+      "original_path": "outputs/hand_grasp_reference9_car_v1/verification.json",
+      "sha256": "a0e9fa82187af6e4b24f70f7efdcdb358a7f88d3ffe878b790b8c31b4f65282e"
+    },
+    {
+      "file": "evidence/cpu_control/metrics.json",
+      "original_path": "outputs/mujoco_dual_bci_rl_20261202/metrics.json",
+      "sha256": "e0adfd0a3330fd14e2f153429e9b8435a8c64a74c0f94c60f3cdf05cefdddc8f"
+    },
+    {
+      "file": "evidence/cpu_control/verification.json",
+      "original_path": "outputs/mujoco_dual_bci_rl_20261202/verification.json",
+      "sha256": "22efb4849af2333a6adb95576c43053464f5d792a18e3a5e936686bfffa56892"
+    },
+    {
+      "file": "evidence/cpu_control/config_snapshot.json",
+      "original_path": "outputs/mujoco_dual_bci_rl_20261202/config_snapshot.json",
+      "sha256": "9d36ab108115579a80584981c31e6e53aea317caee12ec9f494ac7f2b6024e8d"
+    },
+    {
+      "file": "evidence/cpu_control/training_summary.json",
+      "original_path": "outputs/mujoco_dual_bci_rl_20261202/training_summary_with_final_validation.json",
+      "sha256": "5cba650837eeb1d226b1761fc3d541a93fa23774e7491d1fb83cb044db8d388b"
+    },
+    {
+      "file": "evidence/cpu_control/training_curves.png",
+      "original_path": "outputs/mujoco_dual_bci_rl_20261202/training_curves.png",
+      "sha256": "64d5b30078fedfeac275503e112e1db10b6a12cb4ecb5618df97e213c307bc49"
+    }
+  ]
+}

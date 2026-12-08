@@ -19,6 +19,9 @@ history and collaborator access intact. See `AGENTS.md` for the repository rules
 | Folder | Purpose |
 |---|---|
 | `eeg_decoder/` | Baseline, decoder comparisons, offline cleaning and replay evaluation |
+| `mujoco_hand/` | Primary RUKA MuJoCo environments, controllers and CPU PPO benchmark |
+| `reports/` | Editable final report sources |
+| `research/angel/`, `research/mario/` | Curated evidence and separately preserved partner studies |
 | `configs/` | Reproducible baseline and experimental settings |
 | `tests/` | Decoder and optional CPU RL tests |
 | `scripts/` | Dataset integrity and EEG inspection tools |
@@ -60,3 +63,5 @@ offline experiment. Participants 1-10 have inspected results across the shared
 history. Freeze a new confirmation protocol before opening another cohort.
 
 The current combined handoff is in `docs/integration_handoff.md`.
+
+For the current reviewer route and environment prerequisites, see [the reader guide](docs/START_HERE.md) and [reproduction guide](docs/REPRODUCIBILITY.md). Curated evidence is copied into `research/angel/` with a SHA-256 manifest; full `outputs/` trees remain ignored. Do not move source packages for presentation purposes because commands and imports rely on their paths.

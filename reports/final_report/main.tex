@@ -1,0 +1,227 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{times,graphicx,booktabs,tabularx,array,needspace}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\reportsection}[1]{\par\Needspace{4\baselineskip}\vspace{6pt}\noindent{\large\bfseries #1}\par\nobreak\vspace{2pt}}
+\newcommand{\reportsubsection}[1]{\par\Needspace{3\baselineskip}\vspace{4pt}\noindent\textbf{#1}\par\nobreak}
+\begin{document}
+\fontsize{11}{13.5}\selectfont
+\raggedbottom
+\begin{center}
+\setlength{\tabcolsep}{4pt}
+\small
+\fbox{\parbox[c][0.43in][c]{0.19\linewidth}{\centering Recorded EEG\\Separate MI / ME}}
+$\rightarrow$
+\fbox{\parbox[c][0.43in][c]{0.21\linewidth}{\centering Hierarchical decoding\\REST gate + subtype}}
+$\rightarrow$
+\fbox{\parbox[c][0.43in][c]{0.20\linewidth}{\centering Empirical replay\\Saved trial outcomes}}
+$\rightarrow$
+\fbox{\parbox[c][0.43in][c]{0.18\linewidth}{\centering RUKA in MuJoCo\\EMA / PD or PPO}}
+\end{center}
+
+{\small\itshape Figure 1. Project overview. Two independently calibrated decoders supply an offline empirical control emulator. The diagram represents module interfaces, not a single live EEG stream.}
+
+
+\begin{center}{\LARGE\bfseries Hierarchical EEG Intent Decoding for Simulated Robotic Hand Control}\end{center}
+
+\begin{center}Angel Lemus\\ FRI II - Robot Learning | Final Report | December 6, 2026\\ Shared project with Mario (Mohnclizzy)\end{center}
+
+\textbf{Abstract.} This project evaluates whether public electroencephalography (EEG) can support a small, interpretable command vocabulary for simulated hand control. A rest-versus-active gate is paired with a movement classifier, using a calibrated hand-imagery module and a separate wrist-execution module. The hand reference combines causal Riemannian rest alignment with low-frequency, participant-calibrated features. On 540 exploratory Ofner2017 trials, it achieved 56.4\% child balanced accuracy and 44.4\% three-state system balanced accuracy, while holding 61.4\% of true movements. Frozen decoder outcomes then drove an 80-observation, 20-control RUKA-v2 MuJoCo emulator. Two PPO policies trained for 300,000 steps each; eight controller/mode combinations were evaluated on 100 paired simulation episodes each. Classical EMA plus proportional-derivative control achieved the highest mean return, -4.711, compared with -13.324 for native PPO and -10.447 for synergy PPO. The completed contribution is a reproducible decoding and control benchmark with explicit rejection, calibration, and provenance. These results support retaining simple control baselines and show that the tested RL configuration did not resolve uncertain EEG intent.
+
+
+\reportsection{1 Introduction}
+
+The problem is to translate noisy scalp EEG into a few useful robotic-hand commands. Public recordings make this feasible without purchasing an EEG system, but reliable control requires more than a favorable classification score. Rest can be mistaken for movement, closely related movements can be confused, and noisy commands can cause a robot controller to change direction repeatedly. The technical gap is a defensible interface between uncertain intent estimates and continuous joint control.
+
+
+Our insight is to separate movement detection, movement identity, and physical execution. A conservative parent gate decides whether to forward an active command; a child model distinguishes the supported movements; a controller interprets their outputs over time. We test this approach through explicit calibration splits, separate gate and child metrics, and comparison against transparent non-RL controllers. The evidence shows modest fine-movement decoding and a clear negative result for the tested PPO pilots, rather than a demonstrated live BCI.
+
+
+
+
+\reportsection{2 Related Work}
+
+CSP learns spatial filters that emphasize differences in EEG variance between conditions \citep{blankertz2008}. It provides a compact baseline whose features can be classified by shrinkage LDA. Riemannian methods instead describe a trial by a covariance matrix and respect the geometry of positive-definite matrices \citep{barachant2012}. Tangent-space features let a conventional linear classifier use that representation. These methods motivate our baseline comparison and the covariance representation in the parent gate; neither guarantees transfer to an unseen participant.
+
+
+Ofner et al. released recordings of executed and imagined upper-limb movements and demonstrated the relevance of low-frequency temporal EEG features \citep{ofner2017}. We use its imagery data for OPEN/CLOSE, with class definitions taken from the recording protocol. MOABB emphasizes evaluation across datasets and participants \citep{jayaram2018}. Its benchmarking perspective motivates subject-aware splits and reporting child accuracy separately from the gate. MNE-Python supplies established EEG loading and analysis tools \citep{gramfort2013}.
+
+
+Shared-autonomy research has separated high-level BCI choices from autonomous robot execution \citep{akinola2017}. That work used a different signal paradigm and embodiment, so it is an architectural precedent rather than evidence for our decoder. PPO supplies an established policy-gradient algorithm \citep{schulman2017}. Its general success elsewhere does not establish that it will outperform a controller built around the uncertainty structure of our replay. The project tests that question directly with equal training budgets and paired evaluation episodes.
+
+
+\reportsection{3 Background}
+
+\reportsubsection{EEG features and classification}
+
+An EEG window X has channels by time samples. CSP projects X through learned channel mixtures, then uses the log variance of the resulting signals as features. LDA fits a linear decision rule; covariance shrinkage stabilizes estimation when observations are limited. In the Riemannian route, a regularized spatial covariance C summarizes variation within and between channels. A tangent-space mapping around a training reference produces a vector for shrinkage LDA. With nine channels, the symmetric matrix contains 9(9+1)/2 = 45 independent entries.
+
+
+Participant-specific rest alignment uses a rest covariance reference R to transform C by R\textsuperscript{-1/2} C R\textsuperscript{-1/2}. This maps that reference near identity. It reduces one source of participant shift but does not make the remaining movement distributions identical. For the child model, movement-related cortical potentials (MRCPs) are represented by temporal means of low-frequency signals, rather than the parent covariance features.
+
+
+\reportsubsection{Hierarchy, uncertainty, and metrics}
+
+Let g(X) be the parent movement score and q(k|X) a child score for subtype k. The emitted command is HOLD when g(X) < 0.65; otherwise it is the child argmax. HOLD can therefore occur during a true movement. It is a rejection outcome, whereas REST denotes the labeled condition. Balanced accuracy (BA) is mean recall across classes: chance references are 50\% for the binary child and 33.3\% for REST/OPEN/CLOSE. These differ from policy return and joint tracking error.
+
+
+Child-only BA evaluates subtype predictions on every true movement, even when the gate would hold. Movement HOLD rate measures withheld true movements; rest false activation measures forwarded rest trials. Reporting wrong direction both per true movement and per forwarded movement prevents apparent improvement caused entirely by rejecting difficult trials. A leave-one-subject-out source split followed by labeled target calibration is a calibrated transfer experiment, not a wholly zero-shot test.
+
+
+
+
+\reportsection{4 Method}
+
+\reportsubsection{4.1 Data and disjoint fitting, calibration, and evaluation}
+
+The finalized hand module uses Ofner2017 imagery at 512 Hz, selecting participants 1-5. Each of five source folds trains on four donors, runs 1-8. For the held-out participant, six labeled REST trials from run 1 provide alignment; runs 2-4 provide 18 OPEN and 18 CLOSE calibration trials. Runs 5-10 supply the target evaluation set: 540 trials across folds, including 360 movements. Trial-ID audits enforce separation within each fold. The evaluated participants and outcomes have informed development, so these results remain exploratory.
+
+
+The hand montage is C3, Cz, C4, C1, C2, FC1, FC2, CP1, and CP2. Common-average referencing uses only those channels. Fourth-order causal filtering preserves state within each run and resets at recording boundaries. The frozen configuration excludes the experimental offline cleaner and synthetic training. Larger sensorimotor montages were screened separately; none met the predeclared improvement rule, so the nine-channel reference was retained.
+
+
+\reportsubsection{4.2 Hand parent and child}
+
+The parent uses causal 8-30 Hz data from cue +1 to +3 s, OAS covariance, rest alignment, and tangent-space shrinkage LDA with equal class priors. Its 0.65 operating threshold is fixed. The child uses causal 0.3-3 Hz data from cue +0 to +2 s, divided into 20 temporal bins per channel. Rest-bin means center the features; source and local models have separately fitted standardization and shrinkage LDA. Their OPEN/CLOSE probabilities are averaged with equal weights. Commands become available only when the parent window finishes at +3 s, despite the child's earlier feature window.
+
+
+The frozen hand child has no additional confidence rejection or temporal smoothing. Smoothing experiments and adaptive thresholds belong to separate configurations. This distinction is important: the EMA controller introduced below smooths control evidence; it does not silently change the published decoder decisions.
+
+
+\reportsubsection{4.3 Independent wrist hierarchy}
+
+A separate eight-channel PerezBlanco2026 benchmark uses overt wrist execution with visual feedback \citep{perezblanco2026}, not motor imagery. Five metadata-verified right-handed participants are evaluated with four active labels: FLEXION, EXTENSION, RADIAL, and ULNAR. Donor runs 1-8 fit source models. Six target run-1 REST windows align the participant; target runs 2-3 provide 18 calibration trials per direction, and runs 4-8 supply evaluation. The pooled set contains 1,000 movements and 1,000 matched REST windows.
+
+
+Its parent uses 8-30 Hz, cue +0.5 to +2.5 s, Ledoit-Wolf covariance, rest alignment, tangent-space LDA, and the same 0.65 gate. Its early MRCP child uses 0.3-3 Hz temporal features and a source/local blend. Native reference was selected from eight exploratory variants. The hand and wrist modules have separate task markers and label checks. There is no higher-level hand-versus-wrist selector: the two modules operate in parallel, using separate datasets and people.
+
+
+
+
+\reportsubsection{4.4 Empirical replay and robot embodiment}
+
+\noindent\begin{minipage}[t]{0.46\linewidth}\vspace{0pt}\includegraphics[width=\linewidth]{images/ruka_setup.png}\end{minipage}\hfill\begin{minipage}[t]{0.51\linewidth}\vspace{0pt}The pinned RUKA-v2 model uses 18 finger position-servo controls plus \texttt{base\_pitch} and \texttt{wrist\_yaw}. A separate \texttt{base\_yaw} stays neutral. Four existing DIP/PIP equality constraints remain, with self-collision disabled. Wrist targets are $\pm0.3$ rad; these are simulation conventions, not measured anatomical trajectories. The model contains no simulated tendons or parallel-wrist transmission.\end{minipage}\par
+
+{\small\itshape Figure 2. Actual offscreen MuJoCo rendering of the local RUKA-v2 setup. The benchmark evaluates pose tracking, not object grasping.}
+
+
+Each 0.25 s BCI tick draws a complete saved prediction row for each module, conditioned on the simulator intent and participant profile. Emitted label, parent score, and child probabilities remain together. Within-trial dependence is preserved; continuous EEG autocorrelation and simultaneous signals from one person are not. Training samples hand and wrist profiles independently. The default permits concurrent commands; an ablation suppresses the lower parent-score command when both modules fire.
+
+
+Episodes last 96 ticks, with intents persisting for 8-16 ticks. Every BCI interval advances 125 physics steps at 0.002 s. Actuator targets ramp at at most 2 rad/s. The actor receives 80 values: normalized joint positions and velocities, previous native action, and both modules' emitted commands, scores, margins, and child probabilities. Intent labels, target angles, participant IDs, phase clocks, images, and object poses are excluded. Privileged state is used only by the reward and scoring instrumentation.
+
+
+\reportsubsection{4.5 Controllers and training objective}
+
+Neutral hold outputs the exact static neutral posture. The classical controller integrates signed child evidence only when its module forwards an active command. Its EMA time constant is 0.75 s during active evidence and 2 s for decay toward neutral on HOLD. Proportional correction 0.25, velocity damping 0.02, and target slew 2 rad/s map the resulting beliefs to servo commands. It uses observed proprioception and static robot calibration, never the current hidden goal.
+
+
+Native PPO outputs 20 normalized controls. The synergy ablation outputs aperture, pitch, and yaw; aperture interpolates between canonical CLOSE and OPEN, and wrist actions map to +/-0.3 rad. Both policies use ten stacked observations (800 values, 2.5 s of history), training-only observation/reward normalization, and two 128-unit hidden layers. Synergy restricts the attainable pose segment and wrist range, so this comparison includes a stronger action prior as well as fewer outputs.
+
+
+Reward is minus mean squared finger error normalized by joint range, minus mean squared wrist error normalized by range, minus 0.01 times the squared L2 change in the native 20-control action. Both PPO variants use seed 0 and 300,000 aggregate timesteps, learning rate 0.0003, rollout size 1,000, batch size 250, 10 epochs, gamma 0.98, GAE lambda 0.95, and clipping 0.2. Fixed ten-episode validation every 25,000 steps chooses best checkpoints. Each best checkpoint stores its own normalization statistics; evaluation freezes them and uses raw rewards. RecurrentPPO was skipped because its optional package was absent.
+
+
+
+
+\reportsection{5 Experiments}
+
+\reportsubsection{5.1 Decoder evidence and its interpretation}
+
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}	oprule
+Experiment / scope & CSP-LDA BA & Tangent-space LDA BA \\
+\midrule
+PhysioNet: pooled, same-person run holdout & 49.3\% & 70.0\% \\
+PhysioNet: mean separately trained participant models & 70.7\% & 72.7\% \\
+\bottomrule
+\end{tabularx}}\par
+
+{\small\itshape Table 1. Initial binary REST/imagery comparison on PhysioNet \citep{schalk2009}: five participants, train runs 4/8, evaluate run 12, 150 test windows. These are distinct from the later Ofner folds. The pooled gain is 20.7 percentage points; it is not a measured zero-shot cross-person gain. Run 12 was already inspected.}
+
+
+The CSP pooled baseline falsely activated on 42.7\% of REST windows. The 150 microvolt offline cleaner retained 149/150 windows, yielding 52.3\% pooled and 70.0\% mean individual accepted-window BA. It did not consistently improve the reference. Its zero-phase filtering also prevents directly treating it as causal streaming preprocessing. The original CSP-LDA baseline therefore remained fixed, while cleaning stayed a separate experimental arm.
+
+
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}	oprule
+Final calibrated module & Child BA & System BA & Rest false & Move HOLD \\
+\midrule
+Ofner hand: 2 active / 3 total states & 56.4\% & 44.4\% & 16.1\% & 61.4\% \\
+PerezBlanco wrist: 4 active / 5 total states & 48.0\% & 35.3\% & 7.9\% & 58.6\% \\
+\bottomrule
+\end{tabularx}}\par
+
+{\small\itshape Table 2. Pooled exploratory decoder results. Child chance is 50\% for hand and 25\% for wrist; system chance is 33.3\% and 20\%, respectively. The two datasets and tasks are not interchangeable.}
+
+
+For hand, wrong direction occurred in 13.9\% of all true movements but 36.0\% of forwarded movements. The modest system score therefore reflects both rejection and residual subtype confusion. Hand child BA ranged from 51.4\% to 63.9\% across participants. Wrist forwarded movements had a 49.0\% wrong-direction rate. Neither module supports a claim of reliable fine motor control from an uncalibrated person.
+
+
+\reportsubsection{5.2 Paired simulator benchmark}
+
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}	oprule
+Independent-mode controller & Return mean +/- SD & Hand MAE & Wrist MAE \\
+\midrule
+Neutral hold & -4.998 +/- 0.914 & 0.2425 & 0.1215 \\
+EMA + PD & -4.711 +/- 0.982 & 0.2436 & 0.1268 \\
+Native PPO: best / final & -13.324 / -13.644 & 0.4209* & 0.1850* \\
+Synergy PPO: best / final & -10.447 / -10.482 & 0.2939* & 0.2203* \\
+\bottomrule
+\end{tabularx}}\par
+
+{\small\itshape Table 3. Higher raw return is better; MAE is in radians. Asterisks denote best-checkpoint errors; complete checkpoint statistics and full/last-half per-intent errors are in the saved benchmark.}
+
+
+Each of eight controller/mode combinations completed the same 100 simulation episodes (20 per numeric profile), giving 800 episodes and 76,800 ticks. Profiles S01-S05 across datasets denote different people. Raw intent/EEG trace hashes match across controllers. Validation-selected synergy improved on native PPO but neither beat the baselines. EMA had highest return; neutral had lowest raw MAE. Their rankings differ because reward uses range-normalized squared errors plus action cost. Max-margin arbitration slightly reduced mean return for EMA (-4.752) and synergy (-10.495), providing no improvement in this pilot.
+
+
+
+
+\reportsubsection{5.3 Verification, limitations, and reproducibility}
+
+Independent recomputation checked returns, reward-component sums, per-intent full/steady errors, overall tracking, profile returns, action deltas, and reversals from saved tick logs. The project suite passed 79 tests and eight subtests, with one optional group skipped; 32 MuJoCo tests passed. Read-only audits confirmed 130 frozen-file hashes and installed package versions were unchanged. Reloaded best checkpoints reproduced their original validation returns with their matched normalization files. These checks establish implementation consistency, not physiological validity.
+
+
+The main limitation is the gap between offline records and closed-loop control. Simulator test seeds are new, but the empirical prediction records and participant profiles are shared across training and evaluation. IID draws can make a short history more informative than correlated real EEG windows. Ofner imagery and PerezBlanco execution come from separate cohorts; the combined emulator does not demonstrate two decoders operating simultaneously on one brain. One PPO training seed is a pilot, and pose tracking with independent servos does not establish contact-rich grasping or transfer to tendon-driven hardware.
+
+
+\reportsection{6 Conclusion}
+
+The project delivered a calibrated hierarchical decoder, an independently evaluated wrist extension, a provenance-checked RUKA emulator, and a reproducible control comparison. Riemannian features improved the pooled binary reference, but fine hand subtypes remained difficult. Explicit rejection reduced exposure to uncertain decisions while withholding many true movements. In the simulator, classical EMA plus PD achieved the best mean return, and neutral hold achieved the lowest raw tracking error. The tested PPO policies should remain experimental. A useful next experiment would test a revised controller using validation alone, followed by a prospectively reserved participant/session evaluation and measured continuous-EEG replay.
+
+
+\reportsection{7 AI statement}
+
+OpenAI ChatGPT/Codex was used to assist with literature discovery, coding, debugging, experiment orchestration, interpretation, and drafting and formatting this report. The reported numerical findings come from saved project artifacts and verification logs, rather than generated estimates. AI assistance was also used for presentation illustrations. The author is responsible for reviewing this draft, confirming the account of contributions, and checking the cited sources before submission.
+
+
+\begingroup\fontsize{8.5}{10.5}\selectfont\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+
+\bibitem{blankertz2008} B. Blankertz et al. Optimizing Spatial Filters for Robust EEG Single-Trial Analysis. IEEE Signal Processing Magazine 25(1):41-56, 2008. doi:10.1109/MSP.2008.4408441.
+
+\bibitem{barachant2012} A. Barachant et al. Multiclass Brain-Computer Interface Classification by Riemannian Geometry. IEEE TBME 59(4):920-928, 2012. doi:10.1109/TBME.2011.2172210.
+
+\bibitem{ofner2017} P. Ofner et al. Upper limb movements can be decoded from the time-domain of low-frequency EEG. PLOS ONE 12(8):e0182578, 2017. doi:10.1371/journal.pone.0182578.
+
+\bibitem{jayaram2018} V. Jayaram and A. Barachant. MOABB: Trustworthy Algorithm Benchmarking for BCIs. J. Neural Engineering 15:066011, 2018. doi:10.1088/1741-2552/aadea0.
+
+\bibitem{gramfort2013} A. Gramfort et al. MEG and EEG Data Analysis with MNE-Python. Frontiers in Neuroscience 7:267, 2013. doi:10.3389/fnins.2013.00267.
+
+\bibitem{akinola2017} I. Akinola et al. Task Level Hierarchical System for BCI-Enabled Shared Autonomy. IEEE-RAS Humanoids, 219-225, 2017. doi:10.1109/HUMANOIDS.2017.8246878.
+
+\bibitem{schulman2017} J. Schulman et al. Proximal Policy Optimization Algorithms. arXiv:1707.06347, 2017. https://arxiv.org/abs/1707.06347.
+
+\bibitem{perezblanco2026} J. G. Perez-Blanco et al. An EEG-EMG-kinematics dataset from wrist pointing tasks for biomarker research in neurorehabilitation. Scientific Data, 2026. doi:10.1038/s41597-026-07287-z.
+
+\bibitem{schalk2009} G. Schalk et al. EEG Motor Movement/Imagery Dataset. PhysioNet, v1.0.0, 2009. doi:10.13026/C28G6P.
+
+\end{thebibliography}\endgroup
+
+{\footnotesize \textbf{A. Major deviations from the plan.} The original proposal emphasized Isaac Lab and a Tesollo embodiment. This report covers the local CPU RUKA-v2 MuJoCo branch, which made paired control experiments practical. Wrist execution was added as a separate data source; a live EEG system, unified hand/wrist intent selection, physical hardware control, and successful learned grasping remain outside the demonstrated outcomes. Mario's separate Isaac Lab/EEG research is preserved in the shared repository and is not counted as an additional experiment in this report.}
+
+
+\end{document}

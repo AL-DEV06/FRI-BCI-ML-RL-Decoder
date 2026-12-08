@@ -1,0 +1,24 @@
+{
+  "frozen_inputs": {
+    "status": "passed",
+    "files": 130,
+    "all_byte_hashes_unchanged": true,
+    "pinned_inputs_authenticated_before_training_and_after_evaluation": true
+  },
+  "package_versions_unchanged": true,
+  "checkpoint_hashes": "passed",
+  "project_tests": "79 passed, 1 skipped, 3 warnings, 8 subtests passed in 13.19s",
+  "mujoco_tests": "Ran 32 tests",
+  "read_only_audits": {
+    "wrist_before": 0,
+    "hand_before": 0,
+    "hand_after": 0,
+    "wrist_after": 0
+  },
+  "independent_metrics": {
+    "status": "passed",
+    "controllers": 8,
+    "episodes": 800,
+    "checks": "Raw returns, reward sums, per-intent full/steady errors, overall tracking, profile returns, native-action deltas and reversal rates recomputed independently from tick logs"
+  }
+}
